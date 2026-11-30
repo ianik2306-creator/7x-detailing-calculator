@@ -788,5 +788,656 @@ calculatePrice();
 
 </script>
 
+<!-- 7X DETAILING STUDIO V7.0 -->
+<!-- TELEGRAM MINI APP INTEGRATION -->
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+.language-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.language-switcher button {
+    width: auto;
+    margin: 0;
+    padding: 9px 16px;
+    background: #151D27;
+    border: 1px solid #2B3542;
+    color: #9CAAB9;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.language-switcher button.active {
+    background: rgba(0,179,214,0.10);
+    color: #00B3D6;
+    border-color: #00B3D6;
+}
+
+#bookingButton {
+    font-size: 16px;
+    padding: 16px;
+    background: #00B3D6;
+    color: #071017;
+}
+
+#bookingButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button[onclick="resetCalculator()"] {
+    border: 1px solid #2B3542;
+    color: #9CAAB9;
+    background: transparent;
+}
+
+.contact-panel {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.contact-panel h2 {
+    margin-bottom: 12px;
+}
+
+.contact-details {
+    color: #9CAAB9;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.contact-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.contact-actions a,
+.contact-actions button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 13px;
+    background: transparent;
+    color: #00B3D6;
+    border: 1px solid #2B3542;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media(max-width: 400px) {
+    .contact-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<script>
+
+(function () {
+
+"use strict";
+
+/* =================================
+   CONFIGURAREA STUDIОULUI
+================================= */
+
+const STUDIO = {
+    name: "7X Detailing Studio",
+    bot: "SevenXDetailingBot",
+    telegram: "Lilian7xDetailing",
+    phone: "+37368488156",
+    address: "Buiucani, str. Ștefan Luchian",
+    website:
+        "https://ianik2306-creator.github.io/7x-detailing-calculator/"
+};
+
+
+/* =================================
+   INTEGRAREA TELEGRAM
+================================= */
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+
+    try {
+        tg.setHeaderColor("#0B1017");
+        tg.setBackgroundColor("#0B1017");
+    } catch (error) {
+        // Compatibilitate cu versiuni Telegram mai vechi.
+    }
+}
+
+
+/* =================================
+   TRADUCERI
+================================= */
+
+const translations = {
+
+ro: {
+    subtitle: "Calculator de prețuri pentru servicii detailing",
+
+    step1: "01. Selectează automobilul",
+    step2: "02. Selectează serviciul",
+    step3: "03. Servicii suplimentare",
+
+    make: "Marca",
+    model: "Modelul",
+    year: "Anul fabricației",
+
+    selectMake: "Selectează marca",
+    selectModel: "Selectează modelul",
+    selectYear: "Selectează anul",
+
+    full: "Curățare chimică cu dezmembrare",
+    fullDesc: "Curățarea detaliată a interiorului, inclusiv scaune, podea, tavan, elemente din plastic și portbagaj.",
+
+    partial: "Curățare chimică parțială",
+    partialDesc: "Curățarea selectivă a elementelor interiorului.",
+
+    seats: "Curățare scaune",
+    seatsDesc: "Curățarea scaunelor din piele sau textil.",
+
+    refresh: "Refresh interior",
+    refreshDesc: "Împrospătarea interiorului automobilului.",
+
+    ozone: "Ozonare",
+    ozoneDesc: "Tratament pentru reducerea mirosurilor neplăcute din interior.",
+
+    estimate: "Cost estimativ",
+    selectVehicle: "Selectează marca, modelul și anul fabricației.",
+
+    priceNote: "Prețul este orientativ. Costul final se confirmă după inspectarea automobilului și evaluarea gradului de murdărie.",
+
+    booking: "Solicită o programare",
+    reset: "Resetează calculatorul",
+    contacts: "Contactează-ne",
+    call: "Sună-ne",
+    telegram: "Scrie-ne în Telegram",
+    location: "Buiucani, str. Ștefan Luchian",
+    noExtra: "Fără servicii suplimentare",
+    onRequest: "La cerere",
+
+    greeting: "Bună ziua! Doresc să fac o programare la 7X Detailing Studio.",
+    vehicleLabel: "Automobil",
+    yearLabel: "Anul fabricației",
+    serviceLabel: "Serviciu",
+    extraLabel: "Servicii suplimentare",
+    priceLabel: "Cost estimativ",
+    question: "Ce date aveți disponibile pentru programare?"
+},
+
+ru: {
+    subtitle: "Калькулятор стоимости детейлинг-услуг",
+
+    step1: "01. Выберите автомобиль",
+    step2: "02. Выберите услугу",
+    step3: "03. Дополнительные услуги",
+
+    make: "Марка",
+    model: "Модель",
+    year: "Год выпуска",
+
+    selectMake: "Выберите марку",
+    selectModel: "Выберите модель",
+    selectYear: "Выберите год",
+
+    full: "Химчистка салона с разбором",
+    fullDesc: "Детальная чистка салона, включая сиденья, пол, потолок, пластиковые элементы и багажник.",
+
+    partial: "Частичная химчистка салона",
+    partialDesc: "Выборочная чистка элементов салона.",
+
+    seats: "Химчистка сидений",
+    seatsDesc: "Чистка кожаных или тканевых сидений.",
+
+    refresh: "Освежение салона",
+    refreshDesc: "Освежение интерьера автомобиля.",
+
+    ozone: "Озонирование",
+    ozoneDesc: "Обработка салона для уменьшения неприятных запахов.",
+
+    estimate: "Предварительная стоимость",
+    selectVehicle: "Выберите марку, модель и год выпуска.",
+
+    priceNote: "Стоимость ориентировочная. Окончательная цена определяется после осмотра автомобиля и оценки степени загрязнения.",
+
+    booking: "Записаться",
+    reset: "Сбросить калькулятор",
+    contacts: "Наши контакты",
+    call: "Позвонить",
+    telegram: "Написать в Telegram",
+    location: "Буюканы, ул. Штефан Лукиан",
+    noExtra: "Без дополнительных услуг",
+    onRequest: "По запросу",
+
+    greeting: "Здравствуйте! Хочу записаться в 7X Detailing Studio.",
+    vehicleLabel: "Автомобиль",
+    yearLabel: "Год выпуска",
+    serviceLabel: "Услуга",
+    extraLabel: "Дополнительные услуги",
+    priceLabel: "Предварительная стоимость",
+    question: "На какие даты есть свободные места?"
+},
+
+en: {
+    subtitle: "Detailing services price calculator",
+
+    step1: "01. Select your vehicle",
+    step2: "02. Select a service",
+    step3: "03. Additional services",
+
+    make: "Make",
+    model: "Model",
+    year: "Manufacturing year",
+
+    selectMake: "Select make",
+    selectModel: "Select model",
+    selectYear: "Select year",
+
+    full: "Full interior deep cleaning with disassembly",
+    fullDesc: "Detailed cleaning of seats, flooring, headliner, plastic surfaces and luggage compartment.",
+
+    partial: "Partial interior deep cleaning",
+    partialDesc: "Selective deep cleaning of interior surfaces.",
+
+    seats: "Seat cleaning",
+    seatsDesc: "Cleaning of leather or fabric seats.",
+
+    refresh: "Interior refresh",
+    refreshDesc: "Refreshing the interior of your vehicle.",
+
+    ozone: "Ozone treatment",
+    ozoneDesc: "Interior treatment to reduce unpleasant odors.",
+
+    estimate: "Estimated price",
+    selectVehicle: "Select the make, model and manufacturing year.",
+
+    priceNote: "The price is an estimate. The final price is confirmed after inspecting the vehicle and assessing its condition.",
+
+    booking: "Request an appointment",
+    reset: "Reset calculator",
+    contacts: "Contact us",
+    call: "Call us",
+    telegram: "Message us on Telegram",
+    location: "Buiucani, Ștefan Luchian Street",
+    noExtra: "No additional services",
+    onRequest: "On request",
+
+    greeting: "Hello! I would like to book an appointment at 7X Detailing Studio.",
+    vehicleLabel: "Vehicle",
+    yearLabel: "Manufacturing year",
+    serviceLabel: "Service",
+    extraLabel: "Additional services",
+    priceLabel: "Estimated price",
+    question: "What dates are available?"
+}
+
+};
+
+
+/* =================================
+   LIMBA IMPLICITĂ
+================================= */
+
+let currentLanguage = "ro";
+
+try {
+    const saved = localStorage.getItem("7x-language");
+    if (translations[saved]) {
+        currentLanguage = saved;
+    }
+} catch (error) {}
+
+const make = document.getElementById("make");
+const model = document.getElementById("model");
+const year = document.getElementById("year");
+const ozoneInput = document.getElementById("ozone");
+const priceElement = document.getElementById("price");
+const infoElement = document.getElementById("vehicleInfo");
+
+
+/* =================================
+   SELECTORUL DE LIMBĂ
+================================= */
+
+const languageBar = document.createElement("div");
+languageBar.className = "language-switcher";
+
+languageBar.innerHTML = `
+    <button type="button" data-lang="ro">🇷🇴 RO</button>
+    <button type="button" data-lang="ru">🇷🇺 RU</button>
+    <button type="button" data-lang="en">🇬🇧 EN</button>
+`;
+
+document.querySelector("header").after(languageBar);
+
+languageBar.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+    });
+});
+
+
+/* =================================
+   BUTONUL DE PROGRAMARE
+================================= */
+
+const resetButton = document.querySelector(
+    'button[onclick="resetCalculator()"]'
+);
+
+const bookingButton = document.createElement("button");
+
+bookingButton.id = "bookingButton";
+bookingButton.type = "button";
+bookingButton.disabled = true;
+
+resetButton.before(bookingButton);
+
+bookingButton.addEventListener("click", requestBooking);
+
+
+/* =================================
+   SECTIUNEA DE CONTACT
+================================= */
+
+const contactPanel = document.createElement("section");
+
+contactPanel.className = "panel contact-panel";
+
+contactPanel.innerHTML = `
+    <h2 id="contactTitle"></h2>
+
+    <div class="contact-details">
+        <strong>7X Detailing Studio</strong>
+        <br>
+        📍 <span id="studioAddress"></span>
+        <br>
+        📞 +373 68 488 156
+    </div>
+
+    <div class="contact-actions">
+
+        <a id="callButton" href="tel:+37368488156"></a>
+
+        <button type="button"
+                id="telegramContact">
+        </button>
+
+    </div>
+`;
+
+document.querySelector("footer").before(contactPanel);
+
+document.getElementById("telegramContact")
+    .addEventListener("click", function () {
+
+        openTelegram(
+            "https://t.me/" + STUDIO.telegram
+        );
+
+    });
+
+
+/* =================================
+   DESCHIDERE TELEGRAM
+================================= */
+
+function openTelegram(url) {
+
+    if (tg && tg.initData &&
+        typeof tg.openTelegramLink === "function") {
+
+        tg.openTelegramLink(url);
+
+    } else {
+
+        window.location.href = url;
+
+    }
+
+}
+
+
+/* =================================
+   SOLICITAREA PROGRAMĂRII
+================================= */
+
+function requestBooking() {
+
+    const t = translations[currentLanguage];
+
+    if (!make.value || !model.value || !year.value) {
+        alert(t.selectVehicle);
+        return;
+    }
+
+    const service = document.querySelector(
+        'input[name="service"]:checked'
+    ).value;
+
+    const additional = ozoneInput.checked
+        ? t.ozone
+        : t.noExtra;
+
+    const message = [
+        t.greeting,
+        "",
+        "🚘 " + t.vehicleLabel + ": "
+            + make.value + " " + model.value,
+
+        "📅 " + t.yearLabel + ": "
+            + year.value,
+
+        "🧽 " + t.serviceLabel + ": "
+            + t[service],
+
+        "➕ " + t.extraLabel + ": "
+            + additional,
+
+        "💰 " + t.priceLabel + ": "
+            + priceElement.textContent,
+
+        "",
+        t.question
+    ].join("\n");
+
+    const url =
+        "https://t.me/" +
+        STUDIO.telegram +
+        "?text=" +
+        encodeURIComponent(message);
+
+    openTelegram(url);
+
+}
+
+
+/* =================================
+   ACTUALIZAREA INTERFEȚEI
+================================= */
+
+function updateBookingState() {
+
+    const t = translations[currentLanguage];
+
+    const valid = Boolean(
+        make.value && model.value && year.value
+    );
+
+    bookingButton.disabled = !valid;
+
+    if (!valid) {
+        infoElement.textContent = t.selectVehicle;
+    }
+
+    if (priceElement.textContent === "La cerere") {
+        priceElement.textContent = t.onRequest;
+    }
+
+    if (model.options.length) {
+        model.options[0].textContent = t.selectModel;
+    }
+
+}
+
+
+/* =================================
+   SCHIMBAREA LIMBII
+================================= */
+
+function setLanguage(lang) {
+
+    if (!translations[lang]) {
+        lang = "ro";
+    }
+
+    currentLanguage = lang;
+
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+
+    try {
+        localStorage.setItem("7x-language", lang);
+    } catch (error) {}
+
+    document.querySelector(".subtitle").textContent =
+        t.subtitle;
+
+    const panels = document.querySelectorAll(
+        ".panel h2"
+    );
+
+    panels[0].textContent = t.step1;
+    panels[1].textContent = t.step2;
+    panels[2].textContent = t.step3;
+
+    document.querySelector('label[for="make"]')
+        .textContent = t.make;
+
+    document.querySelector('label[for="model"]')
+        .textContent = t.model;
+
+    document.querySelector('label[for="year"]')
+        .textContent = t.year;
+
+    make.options[0].textContent = t.selectMake;
+    model.options[0].textContent = t.selectModel;
+    year.options[0].textContent = t.selectYear;
+
+    const serviceKeys = [
+        "full",
+        "partial",
+        "seats",
+        "refresh"
+    ];
+
+    serviceKeys.forEach(key => {
+
+        const input = document.querySelector(
+            'input[name="service"][value="' + key + '"]'
+        );
+
+        const label = input.closest("label");
+
+        label.querySelector("strong").textContent =
+            t[key];
+
+        label.querySelector(".description")
+            .textContent = t[key + "Desc"];
+
+    });
+
+    const ozoneLabel = ozoneInput.closest("label");
+
+    const ozonePriceElement =
+        document.getElementById("ozonePrice");
+
+    const ozoneAmount = ozonePriceElement
+        ? ozonePriceElement.textContent
+        : "300";
+
+    ozoneLabel.querySelector("strong").textContent =
+        t.ozone + " — " + ozoneAmount + " MDL";
+
+    ozoneLabel.querySelector(".description")
+        .textContent = t.ozoneDesc;
+
+    document.querySelector(".result > div:first-child")
+        .textContent = t.estimate;
+
+    document.querySelector(".note").textContent =
+        t.priceNote;
+
+    bookingButton.textContent =
+        "📅 " + t.booking;
+
+    resetButton.textContent = t.reset;
+
+    document.getElementById("contactTitle")
+        .textContent = t.contacts;
+
+    document.getElementById("studioAddress")
+        .textContent = t.location;
+
+    document.getElementById("callButton")
+        .textContent = "📞 " + t.call;
+
+    document.getElementById("telegramContact")
+        .textContent = "💬 " + t.telegram;
+
+    languageBar.querySelectorAll("button")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.lang === lang
+            );
+
+        });
+
+    updateBookingState();
+
+}
+
+
+/* =================================
+   MONITORIZAREA CALCULATORULUI
+================================= */
+
+document.addEventListener(
+    "change",
+    updateBookingState
+);
+
+resetButton.addEventListener(
+    "click",
+    updateBookingState
+);
+
+setLanguage(currentLanguage);
+
+})();
+
+</script>
+
+<!-- END 7X V7.0 -->
+
 </body>
 </html>
