@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7X Detailing Studio | Calculator</title>
+
+<style>
+:root {
+    --accent: #00B3D6;
+    --background: #0B1017;
+    --panel: #151D27;
+    --border: #2B3542;
+    --text: #F4F6F8;
+    --muted: #9CAAB9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 65px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.brand {
+    font-size: 18px;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+select:focus {
+    outline: 1px solid var(--accent);
+}
+
+.service {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.service:hover {
+    border-color: var(--accent);
+}
+
+.service:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(0,179,214,0.07);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.result {
+    text-align: center;
+    padding: 30px;
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+.price {
+    font-size: 46px;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 12px 0;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+button {
+    background: var(--accent);
+    color: #071017;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .price {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">7<span>X</span></div>
+    <div class="brand">DETAILING STUDIO</div>
+    <div class="subtitle">
+        Calculator de prețuri pentru servicii detailing
+    </div>
+</header>
+
+<!-- 01. SELECTAREA AUTOMOBILULUI -->
+
+<section class="panel">
+
+<h2>01. Selectează automobilul</h2>
+
+<div class="grid">
+
+<div>
+    <label for="make">Marca</label>
+    <select id="make">
+        <option value="">Selectează marca</option>
+    </select>
+</div>
+
+<div>
+    <label for="model">Modelul</label>
+    <select id="model" disabled>
+        <option value="">Selectează modelul</option>
+    </select>
+</div>
+
+<div>
+    <label for="year">Anul fabricației</label>
+    <select id="year">
+        <option value="">Selectează anul</option>
+    </select>
+</div>
+
+</div>
+</section>
+
+<!-- 02. SERVICII PRINCIPALE -->
+
+<section class="panel">
+
+<h2>02. Selectează serviciul</h2>
+
+<label class="service">
+    <input type="radio" name="service"
+           value="full" checked>
+    <div>
+        <strong>Curățare chimică cu dezmembrare</strong>
+        <div class="description">
+            Curățarea detaliată a interiorului,
+            inclusiv scaune, podea, tavan,
+            elemente din plastic și portbagaj.
+        </div>
+    </div>
+</label>
+
+<label class="service">
+    <input type="radio" name="service"
+           value="partial">
+    <div>
+        <strong>Curățare chimică parțială</strong>
+        <div class="description">
+            Curățarea selectivă a elementelor
+            interiorului.
+        </div>
+    </div>
+</label>
+
+<label class="service">
+    <input type="radio" name="service"
+           value="seats">
+    <div>
+        <strong>Curățare scaune</strong>
+        <div class="description">
+            Curățarea scaunelor din piele sau textil.
+        </div>
+    </div>
+</label>
+
+<label class="service">
+    <input type="radio" name="service"
+           value="refresh">
+    <div>
+        <strong>Refresh interior</strong>
+        <div class="description">
+            Împrospătarea interiorului automobilului.
+        </div>
+    </div>
+</label>
+
+</section>
+
+<!-- 03. SERVICII SUPLIMENTARE -->
+
+<section class="panel">
+
+<h2>03. Servicii suplimentare</h2>
+
+<label class="service">
+    <input type="checkbox" id="ozone">
+    <div>
+        <strong>Ozonare — <span id="ozonePrice">300</span> MDL</strong>
+        <div class="description">
+            Tratament pentru reducerea mirosurilor
+            neplăcute din interior.
+        </div>
+    </div>
+</label>
+
+</section>
+
+<!-- REZULTATUL CALCULATORULUI -->
+
+<section class="result">
+
+<div>Cost estimativ</div>
+
+<div class="price" id="price">— MDL</div>
+
+<div id="vehicleInfo" class="description">
+    Selectează marca, modelul și anul fabricației.
+</div>
+
+<p class="note">
+    Prețul este orientativ. Costul final se confirmă
+    după inspectarea automobilului și evaluarea
+    gradului de murdărie.
+</p>
+
+<button onclick="resetCalculator()">
+    Resetează calculatorul
+</button>
+
+</section>
+
+<footer>
+    © 7X Detailing Studio | Chișinău, Moldova
+</footer>
+
+</div>
+
+<script>
+
+/* =========================================
+   CONFIGURAREA PREȚURILOR
+
+   full    = Curățare cu dezmembrare
+   partial = Curățare parțială
+   seats   = Curățare scaune
+   refresh = Refresh interior
+
+   Toate prețurile sunt exprimate în MDL.
+========================================= */
+
+const PRICES = {
+
+    1: {
+        full: 1350,
+        partial: 500,
+        seats: 610,
+        refresh: 1000
+    },
+
+    2: {
+        full: 1588,
+        partial: 650,
+        seats: 715,
+        refresh: 1180
+    },
+
+    3: {
+        full: 1826,
+        partial: 750,
+        seats: 820,
+        refresh: 1350
+    },
+
+    4: {
+        full: 1906,
+        partial: 850,
+        seats: 860,
+        refresh: 1410
+    },
+
+    5: {
+        full: 2065,
+        partial: 1000,
+        seats: 930,
+        refresh: 1530
+    }
+
+};
+
+const OZONE_PRICE = 300;
+
+
+/* =========================================
+   CLASIFICAREA AUTOMOBILELOR
+
+   Clasificare tarifară Detail Garage,
+   adaptată pentru 7X Detailing Studio.
+========================================= */
+
+const VEHICLE_CLASSES = {
+
+/* =========================================
+   CLASA 1
+========================================= */
+
+1: {
+    "Audi": "A1,A2,A3,TT",
+    "BMW": "Seria 1,Seria 2,Seria 3,Z3",
+    "Chevrolet": "Aveo,Lacetti,Spark",
+    "Chrysler": "Neon",
+    "Citroën": "C2,C3,C4",
+    "Ford": "Fiesta,Ka",
+    "Honda": "Jazz",
+    "Hyundai": "Getz,i30,Atos,Solaris",
+    "Infiniti": "Q30",
+    "Kia": "Ceed,Cerato,Rio,Picanto",
+    "Mazda": "2,3,MX-5",
+    "Mercedes-Benz": "A-Class",
+    "MINI": "Cabrio,Coupe,Hatch",
+    "Mitsubishi": "Colt",
+    "Nissan": "Note,Micra",
+    "Opel": "Corsa",
+    "Peugeot": "107",
+    "Renault": "Clio",
+    "Toyota": "Auris,GT 86,Yaris",
+    "Volkswagen": "Polo,Scirocco,Beetle",
+    "Volvo": "C30,S40"
+},
+
+/* =========================================
+   CLASA 2
+========================================= */
+
+2: {
+    "Audi": "A4,A5,A6",
+    "BMW": "Seria 4,Seria 5,Seria 6,X1,X2,X4,M2,M3,Z4",
+    "Cadillac": "CTS,ATS,BLS",
+    "Chevrolet": "Captiva,Evica,Rezzo,Niva,Cruze,Volt",
+    "Chrysler": "Sebring,Stratus,PT Cruiser",
+    "Citroën": "C6,Picasso,Berlingo,C5,DS-5",
+    "Dacia": "Logan",
+    "Ford": "Focus,Fusion,Mondeo,Kuga,Maverick,Escape,S-Max",
+    "Genesis": "G70",
+    "Honda": "Civic,HR-V,Accord,Prelude,Insight",
+    "Hyundai": "Sonata,IX35,Matrix",
+    "Infiniti": "Q50",
+    "Jaguar": "XF",
+    "Jeep": "Liberty",
+    "Kia": "K5,Venga,Soul,Optima",
+    "Lexus": "IS,CT,ES",
+    "Mazda": "5,6",
+    "Mercedes-Benz": "B-Class,C-Class,SLC,CLA,E-Class,SL,CLS",
+    "MINI": "Countryman,Clubman,One",
+    "Mitsubishi": "Pajero Pinin,Lancer,Space Star,ASX",
+    "Nissan": "Almera,Tiida",
+    "Opel": "Astra,Insignia,Omega,Vectra",
+    "Peugeot": "207,308,407,Partner",
+    "Porsche": "Boxster",
+    "Renault": "Symbol,Fluence,Talisman,Megane,Laguna",
+    "Škoda": "Fabia,Rapid,Ibiza,Octavia,Superb",
+    "Subaru": "Forester,Legacy,Outback,Impreza XV",
+    "Tesla": "Model 3,Model S",
+    "Toyota": "Avensis,Prius,Versa,Camry,Corolla,Crown,Avalon",
+    "Volkswagen": "Sharan,Passat,Golf,Golf Plus,Jetta",
+    "Volvo": "S60,V40,V50,V70,V60"
+},
+
+/* =========================================
+   CLASA 3
+========================================= */
+
+3: {
+    "Audi": "Allroad,A7,A8,E-tron,RS6,RS7,Q3,RS Q3",
+    "BMW": "M4,M5,Z8,X3,Seria 7,Seria 8",
+    "Cadillac": "SRX,STS",
+    "Chevrolet": "TrailBlazer,Camaro",
+    "Chrysler": "300C,Grand Voyager,Pacifica",
+    "Citroën": "C-Crosser",
+    "Ford": "Galaxy,Mustang",
+    "Genesis": "G80",
+    "Honda": "Legend,Element,Crosstour",
+    "Hyundai": "IX55,Terracan,Tucson,Genesis",
+    "Infiniti": "QX70",
+    "Jaguar": "XJ,F-Type",
+    "Jeep": "Compass,Grand Cherokee,Cherokee,Wrangler",
+    "Kia": "Quoris,Sorento,Sportage",
+    "Land Rover": "Discovery,Range Rover Sport,Freelander,Evoque",
+    "Lexus": "LS,GX,GS",
+    "Maserati": "Ghibli,Levante",
+    "Mazda": "MPV,CX-5,CX-7",
+    "Mercedes-Benz": "AMG GT,S-Class,S Coupe,GLC,GLA",
+    "Mitsubishi": "L200,Outlander,Pajero,Pajero Sport",
+    "Nissan": "Juke,Qashqai,350Z,Navara,Teana,GT-R",
+    "Opel": "Meriva",
+    "Peugeot": "508",
+    "Porsche": "911,Cayman,Panamera,Taycan",
+    "Renault": "Koleos,Kangoo,Scenic",
+    "Škoda": "Roomster,Yeti",
+    "Subaru": "Tribeca",
+    "Tesla": "Model X,Model Y",
+    "Toyota": "Venza,Cross",
+    "Volkswagen": "Touran",
+    "Volvo": "S90,S80,V90,XC40"
+},
+
+/* =========================================
+   CLASA 4
+========================================= */
+
+4: {
+    "Aston Martin": "Rapide,Vantage,DB,Lagonda,Vanquish,Vulcan",
+    "Audi": "A8 Long,Q5,Q7,Q8",
+    "Bentley": "Arnage,Continental GT",
+    "BMW": "Seria 7 Long,X5,X6,X5M,X6M,X7,Seria 8 Gran Coupe",
+    "Cadillac": "Escalade",
+    "Chevrolet": "Corvette,Tahoe",
+    "Dacia": "Duster",
+    "Ferrari": "California,488,458",
+    "Ford": "Explorer",
+    "Genesis": "GV80,G90,G90L",
+    "Honda": "CR-V,Ridgeline",
+    "Hummer": "H3",
+    "Hyundai": "Santa Fe,Equus,H1",
+    "Infiniti": "QX60",
+    "Jaguar": "F-Pace",
+    "Jeep": "SRT",
+    "Kia": "Mohave",
+    "Land Rover": "Defender,Range Rover,Range Rover Long,Range Rover Sport SVR",
+    "Lexus": "NX,RX",
+    "Mercedes-Benz": "ML,GLE,GLE Coupe,R-Class,AMG GT 4 Door,Maybach,GLS",
+    "Mitsubishi": "Grandis",
+    "Nissan": "Murano,X-Trail,Pathfinder",
+    "Opel": "Zafira",
+    "Porsche": "Macan,Cayenne,GT2 RS,GT3,GT3 RS,Carrera GT",
+    "Renault": "Grand Scenic,Kadjar,Arkana",
+    "Škoda": "Karoq,Kodiaq",
+    "Toyota": "Hilux,RAV4,FJ Cruiser,Highlander,Prado",
+    "Volkswagen": "Phaeton,Teramont,Tiguan,Touareg",
+    "Volvo": "XC60,XC70,XC90"
+},
+
+/* =========================================
+   CLASA 5
+========================================= */
+
+5: {
+    "Bentley": "Bentayga,Flying Spur,Mulsanne",
+    "Cadillac": "Escalade ESV",
+    "Chevrolet": "Suburban",
+    "Citroën": "Jumpy",
+    "Ferrari": "FF,F12,812,GTC4",
+    "Ford": "GT,Raptor,F-150",
+    "Hummer": "H1,H2",
+    "Infiniti": "QX80,QX56",
+    "Lamborghini": "Aventador SVJ,Huracan STO,Urus",
+    "Lexus": "IC,LX",
+    "Mercedes-Benz": "G-Class,V-Class",
+    "Nissan": "Patrol",
+    "Porsche": "918",
+    "Rolls-Royce": "Cullinan,Phantom",
+    "Toyota": "LC200,LC300,Tundra,Sequoia,Alphard",
+    "Volkswagen": "Caravelle,Multivan,Transporter"
+}
+
+};
+
+
+/* =========================================
+   CONSTRUIREA AUTOMATĂ A CATALOGULUI
+========================================= */
+
+const catalog = {};
+
+Object.entries(VEHICLE_CLASSES).forEach(
+    ([vehicleClass, brands]) => {
+
+        Object.entries(brands).forEach(
+            ([brand, models]) => {
+
+                if (!catalog[brand]) {
+                    catalog[brand] = {};
+                }
+
+                models.split(",").forEach(model => {
+                    catalog[brand][model.trim()] =
+                        Number(vehicleClass);
+                });
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================================
+   ELEMENTELE CALCULATORULUI
+========================================= */
+
+const makeSelect = document.getElementById("make");
+const modelSelect = document.getElementById("model");
+const yearSelect = document.getElementById("year");
+const ozone = document.getElementById("ozone");
+const price = document.getElementById("price");
+const vehicleInfo = document.getElementById("vehicleInfo");
+
+document.getElementById("ozonePrice").textContent =
+    OZONE_PRICE;
+
+
+/* =========================================
+   POPULAREA MĂRCILOR
+========================================= */
+
+Object.keys(catalog)
+    .sort((a, b) => a.localeCompare(b))
+    .forEach(brand => {
+        makeSelect.add(new Option(brand, brand));
+    });
+
+
+/* =========================================
+   POPULAREA ANILOR
+========================================= */
+
+const currentYear = new Date().getFullYear();
+
+for (let year = currentYear; year >= 1980; year--) {
+    yearSelect.add(new Option(year, year));
+}
+
+
+/* =========================================
+   SELECTAREA MODELELOR
+========================================= */
+
+makeSelect.addEventListener("change", () => {
+
+    modelSelect.innerHTML =
+        '<option value="">Selectează modelul</option>';
+
+    const brand = makeSelect.value;
+
+    modelSelect.disabled = !brand;
+
+    if (brand && catalog[brand]) {
+
+        Object.keys(catalog[brand])
+            .sort((a, b) => a.localeCompare(b))
+            .forEach(model => {
+                modelSelect.add(new Option(model, model));
+            });
+
+    }
+
+    calculatePrice();
+
+});
+
+
+/* =========================================
+   CALCULAREA PREȚULUI
+========================================= */
+
+function calculatePrice() {
+
+    const brand = makeSelect.value;
+    const model = modelSelect.value;
+    const year = yearSelect.value;
+
+    const service = document.querySelector(
+        'input[name="service"]:checked'
+    ).value;
+
+    if (!brand || !model || !year) {
+
+        price.textContent = "— MDL";
+
+        vehicleInfo.textContent =
+            "Selectează marca, modelul și anul fabricației.";
+
+        return;
+
+    }
+
+    const vehicleClass = catalog[brand]?.[model];
+
+    if (!vehicleClass) {
+
+        price.textContent = "La cerere";
+
+        vehicleInfo.textContent =
+            "Prețul se stabilește individual.";
+
+        return;
+
+    }
+
+    let total = PRICES[vehicleClass][service];
+
+    if (ozone.checked) {
+        total += OZONE_PRICE;
+    }
+
+    price.textContent =
+        new Intl.NumberFormat("ro-MD").format(total)
+        + " MDL";
+
+    vehicleInfo.textContent =
+        brand + " " + model + " • " + year;
+
+}
+
+
+/* =========================================
+   ACTUALIZAREA AUTOMATĂ A PREȚULUI
+========================================= */
+
+modelSelect.addEventListener(
+    "change", calculatePrice
+);
+
+yearSelect.addEventListener(
+    "change", calculatePrice
+);
+
+ozone.addEventListener(
+    "change", calculatePrice
+);
+
+document.querySelectorAll('input[name="service"]')
+    .forEach(input => {
+        input.addEventListener("change", calculatePrice);
+    });
+
+
+/* =========================================
+   RESETAREA CALCULATORULUI
+========================================= */
+
+function resetCalculator() {
+
+    makeSelect.value = "";
+
+    modelSelect.innerHTML =
+        '<option value="">Selectează modelul</option>';
+
+    modelSelect.disabled = true;
+
+    yearSelect.value = "";
+
+    ozone.checked = false;
+
+    document.querySelector(
+        'input[name="service"][value="full"]'
+    ).checked = true;
+
+    calculatePrice();
+
+}
+
+calculatePrice();
+
+</script>
+
+</body>
+</html>
