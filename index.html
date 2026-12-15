@@ -170,6 +170,202 @@ button:hover {
     opacity: 0.9;
 }
 
+/* Ferestrele cu tipuri de servicii */
+
+.cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+button.cat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-height: 120px;
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font: inherit;
+    font-weight: normal;
+    text-align: left;
+}
+
+button.cat:hover {
+    opacity: 1;
+    border-color: var(--accent);
+}
+
+button.cat.on {
+    border-color: var(--accent);
+    background: rgba(0,179,214,0.07);
+}
+
+.cat .cat-icon {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.cat .cat-name {
+    font-weight: bold;
+    padding-right: 28px;
+}
+
+.cat .cat-status {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.cat .cat-status b {
+    display: block;
+    color: var(--accent);
+    font-size: 15px;
+}
+
+.cat .cat-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.cat.on .cat-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #071017;
+}
+
+.sheet {
+    width: min(520px, 100%);
+    max-height: 88vh;
+    padding: 20px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: auto;
+}
+
+.sheet::backdrop {
+    background: rgba(0,0,0,0.7);
+}
+
+.sheet-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.sheet-top h3 {
+    flex: 1;
+    margin: 0;
+    font-size: 19px;
+}
+
+button.sheet-close {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1;
+}
+
+button.service {
+    width: 100%;
+    margin: 0 0 10px;
+    background: none;
+    font: inherit;
+    font-weight: normal;
+    text-align: left;
+}
+
+button.service.on {
+    border-color: var(--accent);
+    background: rgba(0,179,214,0.07);
+}
+
+.service .dot {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+}
+
+.service.on .dot {
+    border-color: var(--accent);
+    background: radial-gradient(circle, var(--accent) 0 40%, transparent 45%);
+}
+
+.service .grow {
+    flex: 1;
+}
+
+.service .grow strong,
+.service .grow .description {
+    display: block;
+}
+
+.service .amount {
+    color: var(--accent);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.paint-note {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0,179,214,0.07);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.paint-note[hidden] {
+    display: none;
+}
+
+button.sheet-remove {
+    margin-top: 4px;
+    background: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+button.sheet-remove[hidden] {
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .sheet {
+        width: 100%;
+        max-width: none;
+        margin: auto 0 0;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+}
+
 footer {
     text-align: center;
     font-size: 12px;
@@ -256,79 +452,28 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </section>
 
-<!-- 02. SERVICII PRINCIPALE -->
+<!-- 02. SERVICII: câte o fereastră pentru fiecare tip -->
 
 <section class="panel">
 
-<h2>02. Selectează serviciul</h2>
+<h2>02. Alege serviciile</h2>
 
-<label class="service">
-    <input type="radio" name="service"
-           value="full" checked>
-    <div>
-        <strong>Curățare chimică cu dezmembrare</strong>
-        <div class="description">
-            Curățarea detaliată a interiorului,
-            inclusiv scaune, podea, tavan,
-            elemente din plastic și portbagaj.
-        </div>
-    </div>
-</label>
-
-<label class="service">
-    <input type="radio" name="service"
-           value="partial">
-    <div>
-        <strong>Curățare chimică parțială</strong>
-        <div class="description">
-            Curățarea selectivă a elementelor
-            interiorului.
-        </div>
-    </div>
-</label>
-
-<label class="service">
-    <input type="radio" name="service"
-           value="seats">
-    <div>
-        <strong>Curățare scaune</strong>
-        <div class="description">
-            Curățarea scaunelor din piele sau textil.
-        </div>
-    </div>
-</label>
-
-<label class="service">
-    <input type="radio" name="service"
-           value="refresh">
-    <div>
-        <strong>Refresh interior</strong>
-        <div class="description">
-            Împrospătarea interiorului automobilului.
-        </div>
-    </div>
-</label>
+<div class="cats" id="cats"></div>
 
 </section>
 
-<!-- 03. SERVICII SUPLIMENTARE -->
-
-<section class="panel">
-
-<h2>03. Servicii suplimentare</h2>
-
-<label class="service">
-    <input type="checkbox" id="ozone">
-    <div>
-        <strong>Ozonare — <span id="ozonePrice">300</span> MDL</strong>
-        <div class="description">
-            Tratament pentru reducerea mirosurilor
-            neplăcute din interior.
-        </div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-top">
+        <h3 id="sheetTitle"></h3>
+        <button type="button" class="sheet-close" id="sheetClose"
+                aria-label="Închide">×</button>
     </div>
-</label>
-
-</section>
+    <div id="sheetOptions"></div>
+    <p class="paint-note" id="sheetNote" hidden></p>
+    <button type="button" class="sheet-remove" id="sheetRemove">
+        Elimină serviciul
+    </button>
+</dialog>
 
 <!-- REZULTATUL CALCULATORULUI -->
 
@@ -416,6 +561,41 @@ const OZONE_PRICE = 300;
 
 
 /* =========================================
+   POLIȘAREA CAROSERIEI (pe clase, în MDL)
+
+   light = Polișare ușoară (1 etapă)
+   full  = Polișare completă (mai multe etape)
+========================================= */
+
+const POLISH_PRICES = {
+    1: { light: 3000, full: 5050 },
+    2: { light: 3650, full: 5850 },
+    3: { light: 4250, full: 6650 },
+    4: { light: 4850, full: 7350 },
+    5: { light: 5450, full: 8050 }
+};
+
+const HEADLIGHTS_PRICE = 1500;
+
+
+/* =========================================
+   TIPUL DE LAC (VOPSEAUA)
+
+   Lacul dur se polișează mai greu și durează mai mult.
+   Lac moale  = prețul din POLISH_PRICES, neschimbat.
+   Lac dur    = POLISH_PRICES + HARD_PAINT_EXTRA %, rotunjit la 50 MDL.
+   Se aplică doar la polișarea caroseriei.
+========================================= */
+
+const HARD_PAINT = [
+    "Audi", "BMW", "Mercedes-Benz", "Porsche",
+    "Volkswagen", "Škoda", "Volvo"
+];
+
+const HARD_PAINT_EXTRA = 20; // procente
+
+
+/* =========================================
    CLASIFICAREA AUTOMOBILELOR
 
    Clasificare tarifară Detail Garage,
@@ -425,147 +605,133 @@ const OZONE_PRICE = 300;
 const VEHICLE_CLASSES = {
 
 /* =========================================
-   CLASA 1
+   CLASA 1 — mașini mici: Audi A1, Smart, hatchback-uri de oraș
 ========================================= */
 
 1: {
-    "Audi": "A1,A2,A3,TT",
-    "BMW": "Seria 1,Seria 2,Seria 3,Z3",
-    "Chevrolet": "Aveo,Lacetti,Spark",
-    "Chrysler": "Neon",
-    "Citroën": "C2,C3,C4",
+    "Audi": "A1,A2",
+    "Chevrolet": "Aveo,Spark",
+    "Citroën": "C2,C3",
     "Ford": "Fiesta,Ka",
     "Honda": "Jazz",
-    "Hyundai": "Getz,i30,Atos,Solaris",
-    "Infiniti": "Q30",
-    "Kia": "Ceed,Cerato,Rio,Picanto",
-    "Mazda": "2,3,MX-5",
-    "Mercedes-Benz": "A-Class",
-    "MINI": "Cabrio,Coupe,Hatch",
-    "Mitsubishi": "Colt",
-    "Nissan": "Note,Micra",
+    "Hyundai": "Getz,Atos",
+    "Kia": "Rio,Picanto",
+    "Mazda": "2",
+    "MINI": "Hatch,One,Cabrio,Coupe",
+    "Mitsubishi": "Colt,Space Star",
+    "Nissan": "Micra,Note",
     "Opel": "Corsa",
-    "Peugeot": "107",
+    "Peugeot": "107,207",
     "Renault": "Clio",
-    "Toyota": "Auris,GT 86,Yaris",
-    "Volkswagen": "Polo,Scirocco,Beetle",
-    "Volvo": "C30,S40"
+    "Škoda": "Fabia,Ibiza",
+    "Smart": "ForTwo,ForFour",
+    "Toyota": "Yaris",
+    "Volkswagen": "Polo"
 },
 
 /* =========================================
-   CLASA 2
+   CLASA 2 — compacte și medii: Seria 3, C-Class, A4, Golf, SUV-uri compacte (X1, Q3, Tiguan)
 ========================================= */
 
 2: {
-    "Audi": "A4,A5,A6",
-    "BMW": "Seria 4,Seria 5,Seria 6,X1,X2,X4,M2,M3,Z4",
-    "Cadillac": "CTS,ATS,BLS",
-    "Chevrolet": "Captiva,Evica,Rezzo,Niva,Cruze,Volt",
-    "Chrysler": "Sebring,Stratus,PT Cruiser",
-    "Citroën": "C6,Picasso,Berlingo,C5,DS-5",
-    "Dacia": "Logan",
-    "Ford": "Focus,Fusion,Mondeo,Kuga,Maverick,Escape,S-Max",
+    "Audi": "A3,TT,A4,Q3,RS Q3",
+    "BMW": "Seria 1,Seria 2,Seria 3,M2,M3,Z3,Z4,Z8,X1,X2",
+    "Cadillac": "ATS,BLS",
+    "Chevrolet": "Lacetti,Cruze,Volt,Evica,Rezzo,Niva",
+    "Chrysler": "Neon,Sebring,Stratus,PT Cruiser",
+    "Citroën": "C4,Picasso,Berlingo,C5,DS-5",
+    "Dacia": "Logan,Duster",
+    "Ford": "Focus,Fusion,Mondeo,Kuga,Maverick,Escape",
     "Genesis": "G70",
-    "Honda": "Civic,HR-V,Accord,Prelude,Insight",
-    "Hyundai": "Sonata,IX35,Matrix",
-    "Infiniti": "Q50",
-    "Jaguar": "XF",
-    "Jeep": "Liberty",
-    "Kia": "K5,Venga,Soul,Optima",
-    "Lexus": "IS,CT,ES",
-    "Mazda": "5,6",
-    "Mercedes-Benz": "B-Class,C-Class,SLC,CLA,E-Class,SL,CLS",
-    "MINI": "Countryman,Clubman,One",
-    "Mitsubishi": "Pajero Pinin,Lancer,Space Star,ASX",
-    "Nissan": "Almera,Tiida",
-    "Opel": "Astra,Insignia,Omega,Vectra",
-    "Peugeot": "207,308,407,Partner",
-    "Porsche": "Boxster",
-    "Renault": "Symbol,Fluence,Talisman,Megane,Laguna",
-    "Škoda": "Fabia,Rapid,Ibiza,Octavia,Superb",
-    "Subaru": "Forester,Legacy,Outback,Impreza XV",
-    "Tesla": "Model 3,Model S",
-    "Toyota": "Avensis,Prius,Versa,Camry,Corolla,Crown,Avalon",
-    "Volkswagen": "Sharan,Passat,Golf,Golf Plus,Jetta",
-    "Volvo": "S60,V40,V50,V70,V60"
+    "Honda": "Civic,HR-V,Insight,Prelude,Accord,CR-V,Element",
+    "Hyundai": "i30,Solaris,Matrix,Sonata,IX35,Tucson",
+    "Infiniti": "Q30,Q50",
+    "Jeep": "Liberty,Compass,Cherokee",
+    "Kia": "Ceed,Cerato,Venga,Soul,Optima,K5,Sportage",
+    "Land Rover": "Freelander,Evoque",
+    "Lexus": "CT,IS",
+    "Mazda": "3,MX-5,5,6,CX-5",
+    "Mercedes-Benz": "A-Class,B-Class,CLA,C-Class,SLC,GLA",
+    "MINI": "Clubman,Countryman",
+    "Mitsubishi": "Lancer,ASX,Pajero Pinin",
+    "Nissan": "Almera,Tiida,Juke,Qashqai,X-Trail,350Z,Teana",
+    "Opel": "Astra,Meriva,Vectra,Insignia",
+    "Peugeot": "308,407,508,Partner",
+    "Porsche": "Boxster,Cayman",
+    "Renault": "Symbol,Megane,Fluence,Laguna,Talisman,Scenic,Kangoo,Kadjar,Arkana",
+    "Škoda": "Rapid,Octavia,Roomster,Yeti,Karoq",
+    "Subaru": "Impreza XV,Forester,Legacy,Outback",
+    "Tesla": "Model 3",
+    "Toyota": "Auris,Corolla,GT 86,Prius,Avensis,Camry,Versa,Cross,RAV4",
+    "Volkswagen": "Beetle,Scirocco,Golf,Golf Plus,Jetta,Passat,Tiguan",
+    "Volvo": "C30,S40,V40,V50,S60,V60,XC40"
 },
 
 /* =========================================
-   CLASA 3
+   CLASA 3 — mai încăpătoare, fără lux: Seria 4 și 5, E-Class, A5, A6, SUV-uri medii și mari
 ========================================= */
 
 3: {
-    "Audi": "Allroad,A7,A8,E-tron,RS6,RS7,Q3,RS Q3",
-    "BMW": "M4,M5,Z8,X3,Seria 7,Seria 8",
-    "Cadillac": "SRX,STS",
-    "Chevrolet": "TrailBlazer,Camaro",
+    "Audi": "A5,A6,RS6,Allroad,Q5",
+    "BMW": "Seria 4,i4,M4,X4,Seria 5,M5,Seria 6,X3,X5,X6,X5M,X6M",
+    "Cadillac": "CTS,STS,SRX",
+    "Chevrolet": "Captiva,TrailBlazer,Camaro",
     "Chrysler": "300C,Grand Voyager,Pacifica",
-    "Citroën": "C-Crosser",
-    "Ford": "Galaxy,Mustang",
-    "Genesis": "G80",
-    "Honda": "Legend,Element,Crosstour",
-    "Hyundai": "IX55,Terracan,Tucson,Genesis",
-    "Infiniti": "QX70",
-    "Jaguar": "XJ,F-Type",
-    "Jeep": "Compass,Grand Cherokee,Cherokee,Wrangler",
-    "Kia": "Quoris,Sorento,Sportage",
-    "Land Rover": "Discovery,Range Rover Sport,Freelander,Evoque",
-    "Lexus": "LS,GX,GS",
+    "Citroën": "C6,C-Crosser",
+    "Ford": "S-Max,Galaxy,Mustang,Explorer",
+    "Genesis": "G80,GV80",
+    "Honda": "Legend,Crosstour,Ridgeline",
+    "Hummer": "H3",
+    "Hyundai": "Genesis,Santa Fe,IX55,Terracan",
+    "Infiniti": "QX60,QX70",
+    "Jaguar": "XF,F-Type,F-Pace",
+    "Jeep": "Grand Cherokee,SRT,Wrangler",
+    "Kia": "Sorento,Mohave",
+    "Land Rover": "Discovery,Defender,Range Rover Sport,Range Rover Sport SVR",
+    "Lexus": "ES,GS,NX,RX,GX",
     "Maserati": "Ghibli,Levante",
-    "Mazda": "MPV,CX-5,CX-7",
-    "Mercedes-Benz": "AMG GT,S-Class,S Coupe,GLC,GLA",
-    "Mitsubishi": "L200,Outlander,Pajero,Pajero Sport",
-    "Nissan": "Juke,Qashqai,350Z,Navara,Teana,GT-R",
-    "Opel": "Meriva",
-    "Peugeot": "508",
-    "Porsche": "911,Cayman,Panamera,Taycan",
-    "Renault": "Koleos,Kangoo,Scenic",
-    "Škoda": "Roomster,Yeti",
+    "Mazda": "CX-7,MPV",
+    "Mercedes-Benz": "E-Class,CLS,SL,AMG GT,GLC,ML,GLE,GLE Coupe,R-Class",
+    "Mitsubishi": "Outlander,Pajero,Pajero Sport,L200,Grandis",
+    "Nissan": "Murano,Pathfinder,Navara,GT-R",
+    "Opel": "Omega,Zafira",
+    "Porsche": "911,Macan,Cayenne",
+    "Renault": "Grand Scenic,Koleos",
+    "Škoda": "Superb,Kodiaq",
     "Subaru": "Tribeca",
-    "Tesla": "Model X,Model Y",
-    "Toyota": "Venza,Cross",
-    "Volkswagen": "Touran",
-    "Volvo": "S90,S80,V90,XC40"
+    "Tesla": "Model S,Model Y",
+    "Toyota": "Crown,Avalon,Venza,Highlander,FJ Cruiser,Prado,Hilux",
+    "Volkswagen": "Touran,Sharan,Teramont,Touareg",
+    "Volvo": "V70,S80,S90,V90,XC60,XC70"
 },
 
 /* =========================================
-   CLASA 4
+   CLASA 4 — lux: S-Class, Seria 7, A7, A8, modelele 7 și vârfurile de gamă (X7, Q7, XC90)
 ========================================= */
 
 4: {
     "Aston Martin": "Rapide,Vantage,DB,Lagonda,Vanquish,Vulcan",
-    "Audi": "A8 Long,Q5,Q7,Q8",
+    "Audi": "A7,RS7,A8,A8 Long,Q7,Q8,E-tron",
     "Bentley": "Arnage,Continental GT",
-    "BMW": "Seria 7 Long,X5,X6,X5M,X6M,X7,Seria 8 Gran Coupe",
+    "BMW": "Seria 7,Seria 7 Long,Seria 8,Seria 8 Gran Coupe,X7",
     "Cadillac": "Escalade",
     "Chevrolet": "Corvette,Tahoe",
-    "Dacia": "Duster",
     "Ferrari": "California,488,458",
-    "Ford": "Explorer",
-    "Genesis": "GV80,G90,G90L",
-    "Honda": "CR-V,Ridgeline",
-    "Hummer": "H3",
-    "Hyundai": "Santa Fe,Equus,H1",
-    "Infiniti": "QX60",
-    "Jaguar": "F-Pace",
-    "Jeep": "SRT",
-    "Kia": "Mohave",
-    "Land Rover": "Defender,Range Rover,Range Rover Long,Range Rover Sport SVR",
-    "Lexus": "NX,RX",
-    "Mercedes-Benz": "ML,GLE,GLE Coupe,R-Class,AMG GT 4 Door,Maybach,GLS",
-    "Mitsubishi": "Grandis",
-    "Nissan": "Murano,X-Trail,Pathfinder",
-    "Opel": "Zafira",
-    "Porsche": "Macan,Cayenne,GT2 RS,GT3,GT3 RS,Carrera GT",
-    "Renault": "Grand Scenic,Kadjar,Arkana",
-    "Škoda": "Karoq,Kodiaq",
-    "Toyota": "Hilux,RAV4,FJ Cruiser,Highlander,Prado",
-    "Volkswagen": "Phaeton,Teramont,Tiguan,Touareg",
-    "Volvo": "XC60,XC70,XC90"
+    "Genesis": "G90,G90L",
+    "Hyundai": "Equus,H1",
+    "Jaguar": "XJ",
+    "Kia": "Quoris",
+    "Land Rover": "Range Rover,Range Rover Long",
+    "Lexus": "LS",
+    "Mercedes-Benz": "S-Class,S Coupe,Maybach,AMG GT 4 Door,GLS",
+    "Porsche": "Panamera,Taycan,GT2 RS,GT3,GT3 RS,Carrera GT",
+    "Tesla": "Model X",
+    "Volkswagen": "Phaeton",
+    "Volvo": "XC90"
 },
 
 /* =========================================
-   CLASA 5
+   CLASA 5 — foarte mari și lux extrem: Rolls-Royce, G-Class, microbuze, pick-up-uri mari
 ========================================= */
 
 5: {
@@ -625,12 +791,46 @@ Object.entries(VEHICLE_CLASSES).forEach(
 const makeSelect = document.getElementById("make");
 const modelSelect = document.getElementById("model");
 const yearSelect = document.getElementById("year");
-const ozone = document.getElementById("ozone");
 const price = document.getElementById("price");
 const vehicleInfo = document.getElementById("vehicleInfo");
 
-document.getElementById("ozonePrice").textContent =
-    OZONE_PRICE;
+
+/* =========================================
+   TIPURILE DE SERVICII (câte o fereastră)
+
+   int  = Curățare chimică
+   pol  = Polișarea caroseriei
+   head = Polișarea farurilor
+   oz   = Ozonare
+========================================= */
+
+const SERVICE_TYPES = [
+    { id: "int", icon: "🧽", options: ["refresh", "partial", "full", "seats"] },
+    { id: "pol", icon: "✨", options: ["light", "full"] },
+    { id: "head", icon: "💡", options: ["on"] },
+    { id: "oz", icon: "🌀", options: ["on"] }
+];
+
+// Ce e ales în fiecare tip (null = nimic).
+const selected = { int: null, pol: null, head: null, oz: null };
+
+function servicePrice(type, option, vehicleClass, hardPaint = false) {
+    if (type === "int") return PRICES[vehicleClass][option];
+    if (type === "pol") return polishPrice(vehicleClass, option, hardPaint);
+    if (type === "head") return HEADLIGHTS_PRICE;
+    return OZONE_PRICE;
+}
+
+function polishPrice(vehicleClass, option, hardPaint) {
+    const base = POLISH_PRICES[vehicleClass][option];
+    if (!hardPaint) return base;
+    return Math.round(base * (100 + HARD_PAINT_EXTRA) / 100 / 50) * 50;
+}
+
+// Lac dur după marca aleasă.
+function hasHardPaint() {
+    return HARD_PAINT.includes(make.value);
+}
 
 
 /* =========================================
@@ -689,13 +889,13 @@ makeSelect.addEventListener("change", () => {
 
 function calculatePrice() {
 
+    if (window.renderServiceTypes) {
+        window.renderServiceTypes();
+    }
+
     const brand = makeSelect.value;
     const model = modelSelect.value;
     const year = yearSelect.value;
-
-    const service = document.querySelector(
-        'input[name="service"]:checked'
-    ).value;
 
     if (!brand || !model || !year) {
 
@@ -721,10 +921,25 @@ function calculatePrice() {
 
     }
 
-    let total = PRICES[vehicleClass][service];
+    let total = 0;
 
-    if (ozone.checked) {
-        total += OZONE_PRICE;
+    SERVICE_TYPES.forEach(type => {
+        if (selected[type.id]) {
+            total += servicePrice(
+                type.id, selected[type.id], vehicleClass, hasHardPaint()
+            );
+        }
+    });
+
+    if (!total) {
+
+        price.textContent = "— MDL";
+
+        vehicleInfo.textContent =
+            "Alege cel puțin un serviciu.";
+
+        return;
+
     }
 
     price.textContent =
@@ -749,15 +964,6 @@ yearSelect.addEventListener(
     "change", calculatePrice
 );
 
-ozone.addEventListener(
-    "change", calculatePrice
-);
-
-document.querySelectorAll('input[name="service"]')
-    .forEach(input => {
-        input.addEventListener("change", calculatePrice);
-    });
-
 
 /* =========================================
    RESETAREA CALCULATORULUI
@@ -774,11 +980,9 @@ function resetCalculator() {
 
     yearSelect.value = "";
 
-    ozone.checked = false;
-
-    document.querySelector(
-        'input[name="service"][value="full"]'
-    ).checked = true;
+    Object.keys(selected).forEach(key => {
+        selected[key] = null;
+    });
 
     calculatePrice();
 
@@ -932,8 +1136,15 @@ ro: {
     subtitle: "Calculator de prețuri pentru servicii detailing",
 
     step1: "01. Selectează automobilul",
-    step2: "02. Selectează serviciul",
-    step3: "03. Servicii suplimentare",
+    step2: "02. Alege serviciile",
+
+    typeInt: "Curățare chimică",
+    typePol: "Polișarea caroseriei",
+    typeHead: "Polișarea farurilor",
+    typeOz: "Ozonare",
+    from: "de la",
+    remove: "Elimină serviciul",
+    close: "Închide",
 
     make: "Marca",
     model: "Modelul",
@@ -946,14 +1157,24 @@ ro: {
     full: "Curățare chimică cu dezmembrare",
     fullDesc: "Curățarea detaliată a interiorului, inclusiv scaune, podea, tavan, elemente din plastic și portbagaj.",
 
-    partial: "Curățare chimică parțială",
+    partial: "Curățare chimică",
     partialDesc: "Curățarea selectivă a elementelor interiorului.",
 
     seats: "Curățare scaune",
     seatsDesc: "Curățarea scaunelor din piele sau textil.",
 
-    refresh: "Refresh interior",
+    refresh: "Reîmprospătarea interiorului",
     refreshDesc: "Împrospătarea interiorului automobilului.",
+
+    polishLight: "Polișare ușoară a caroseriei (1 etapă)",
+    polishLightDesc: "Pentru mașini noi sau cu zgârieturi fine: redă luciul vopselei.",
+
+    polishFull: "Polișare completă a caroseriei (mai multe etape)",
+    polishFullDesc: "Elimină zgârieturile fine și hologramele, redă luciul și profunzimea culorii.",
+
+    headlights: "Polișarea farurilor",
+    headlightsDesc: "Polișarea farurilor și acoperirea lor cu peliculă de protecție sau ceramică.",
+    pickService: "Alege cel puțin un serviciu.",
 
     ozone: "Ozonare",
     ozoneDesc: "Tratament pentru reducerea mirosurilor neplăcute din interior.",
@@ -972,6 +1193,10 @@ ro: {
     noExtra: "Fără servicii suplimentare",
     onRequest: "La cerere",
 
+    paintHard: ["lac dur", "{b} are lac dur: se polișează mai greu și durează mai mult, de aceea prețul include +{p}%."],
+    paintSoft: ["lac moale", "{b} are lac moale: preț standard."],
+    paintInfo: "La mașinile cu lac dur ({list}) polișarea costă cu {p}% mai mult.",
+
     greeting: "Bună ziua! Doresc să fac o programare la 7X Detailing Studio.",
     vehicleLabel: "Automobil",
     yearLabel: "Anul fabricației",
@@ -985,8 +1210,15 @@ ru: {
     subtitle: "Калькулятор стоимости детейлинг-услуг",
 
     step1: "01. Выберите автомобиль",
-    step2: "02. Выберите услугу",
-    step3: "03. Дополнительные услуги",
+    step2: "02. Выберите услуги",
+
+    typeInt: "Химчистка",
+    typePol: "Полировка кузова",
+    typeHead: "Полировка фар",
+    typeOz: "Озонирование",
+    from: "от",
+    remove: "Убрать услугу",
+    close: "Закрыть",
 
     make: "Марка",
     model: "Модель",
@@ -999,7 +1231,7 @@ ru: {
     full: "Химчистка салона с разбором",
     fullDesc: "Детальная чистка салона, включая сиденья, пол, потолок, пластиковые элементы и багажник.",
 
-    partial: "Частичная химчистка салона",
+    partial: "Химчистка",
     partialDesc: "Выборочная чистка элементов салона.",
 
     seats: "Химчистка сидений",
@@ -1007,6 +1239,16 @@ ru: {
 
     refresh: "Освежение салона",
     refreshDesc: "Освежение интерьера автомобиля.",
+
+    polishLight: "Лёгкая полировка кузова (1 этап)",
+    polishLightDesc: "Для новых авто или с мелкими царапинами: возвращает блеск краски.",
+
+    polishFull: "Полная полировка кузова (несколько этапов)",
+    polishFullDesc: "Убирает мелкие царапины и голограммы, возвращает блеск и глубину цвета.",
+
+    headlights: "Полировка фар",
+    headlightsDesc: "Полировка фар и покрытие защитной плёнкой или керамикой.",
+    pickService: "Выберите хотя бы одну услугу.",
 
     ozone: "Озонирование",
     ozoneDesc: "Обработка салона для уменьшения неприятных запахов.",
@@ -1025,6 +1267,10 @@ ru: {
     noExtra: "Без дополнительных услуг",
     onRequest: "По запросу",
 
+    paintHard: ["твёрдый лак", "У {b} твёрдый лак: полируется тяжелее и дольше, поэтому в цену входит +{p}%."],
+    paintSoft: ["мягкий лак", "У {b} мягкий лак: стандартная цена."],
+    paintInfo: "Для машин с твёрдым лаком ({list}) полировка дороже на {p}%.",
+
     greeting: "Здравствуйте! Хочу записаться в 7X Detailing Studio.",
     vehicleLabel: "Автомобиль",
     yearLabel: "Год выпуска",
@@ -1038,8 +1284,15 @@ en: {
     subtitle: "Detailing services price calculator",
 
     step1: "01. Select your vehicle",
-    step2: "02. Select a service",
-    step3: "03. Additional services",
+    step2: "02. Choose services",
+
+    typeInt: "Deep cleaning",
+    typePol: "Body polishing",
+    typeHead: "Headlight polishing",
+    typeOz: "Ozone treatment",
+    from: "from",
+    remove: "Remove service",
+    close: "Close",
 
     make: "Make",
     model: "Model",
@@ -1052,7 +1305,7 @@ en: {
     full: "Full interior deep cleaning with disassembly",
     fullDesc: "Detailed cleaning of seats, flooring, headliner, plastic surfaces and luggage compartment.",
 
-    partial: "Partial interior deep cleaning",
+    partial: "Deep cleaning",
     partialDesc: "Selective deep cleaning of interior surfaces.",
 
     seats: "Seat cleaning",
@@ -1060,6 +1313,16 @@ en: {
 
     refresh: "Interior refresh",
     refreshDesc: "Refreshing the interior of your vehicle.",
+
+    polishLight: "Light body polish (1 stage)",
+    polishLightDesc: "For new cars or light swirl marks: brings back the gloss of the paint.",
+
+    polishFull: "Full body polish (several stages)",
+    polishFullDesc: "Removes fine scratches and holograms, restores gloss and depth of colour.",
+
+    headlights: "Headlight polishing",
+    headlightsDesc: "Headlight polishing and protection with film or ceramic coating.",
+    pickService: "Choose at least one service.",
 
     ozone: "Ozone treatment",
     ozoneDesc: "Interior treatment to reduce unpleasant odors.",
@@ -1077,6 +1340,10 @@ en: {
     location: "Buiucani, Ștefan Luchian Street",
     noExtra: "No additional services",
     onRequest: "On request",
+
+    paintHard: ["hard clear coat", "{b} has a hard clear coat: it takes longer to polish, so the price includes +{p}%."],
+    paintSoft: ["soft clear coat", "{b} has a soft clear coat: standard price."],
+    paintInfo: "Cars with a hard clear coat ({list}) cost {p}% more to polish.",
 
     greeting: "Hello! I would like to book an appointment at 7X Detailing Studio.",
     vehicleLabel: "Vehicle",
@@ -1106,7 +1373,7 @@ try {
 const make = document.getElementById("make");
 const model = document.getElementById("model");
 const year = document.getElementById("year");
-const ozoneInput = document.getElementById("ozone");
+const sheet = document.getElementById("sheet");
 const priceElement = document.getElementById("price");
 const infoElement = document.getElementById("vehicleInfo");
 
@@ -1227,11 +1494,21 @@ function requestBooking() {
         return;
     }
 
-    const service = document.querySelector(
-        'input[name="service"]:checked'
-    ).value;
+    const services = selectedServices(t);
 
-    const additional = ozoneInput.checked
+    if (!services.length && !selected.oz) {
+        alert(t.pickService);
+        return;
+    }
+
+    // Doar ozonare: o trecem ca serviciu principal.
+    const ozoneOnly = !services.length && selected.oz;
+
+    if (ozoneOnly) {
+        services.push(t.ozone);
+    }
+
+    const additional = selected.oz && !ozoneOnly
         ? t.ozone
         : t.noExtra;
 
@@ -1245,7 +1522,7 @@ function requestBooking() {
             + year.value,
 
         "🧽 " + t.serviceLabel + ": "
-            + t[service],
+            + services.join(", "),
 
         "➕ " + t.extraLabel + ": "
             + additional,
@@ -1269,6 +1546,271 @@ function requestBooking() {
 
 
 /* =================================
+   SERVICIILE ALESE
+================================= */
+
+function selectedServices(t) {
+
+    const list = [];
+
+    if (selected.int) {
+        list.push(t[selected.int]);
+    }
+
+    const paint = hasHardPaint() ? " (" + t.paintHard[0] + ")" : "";
+
+    if (selected.pol === "light") {
+        list.push(t.polishLight + paint);
+    }
+
+    if (selected.pol === "full") {
+        list.push(t.polishFull + paint);
+    }
+
+    if (selected.head) {
+        list.push(t.headlights);
+    }
+
+    return list;
+
+}
+
+
+/* =================================
+   FERESTRELE CU TIPURI DE SERVICII
+================================= */
+
+const TYPE_TEXT = {
+    int: "typeInt",
+    pol: "typePol",
+    head: "typeHead",
+    oz: "typeOz"
+};
+
+const POLISH_TEXT = {
+    light: "polishLight",
+    full: "polishFull"
+};
+
+function formatMDL(value) {
+    return new Intl.NumberFormat("ro-MD").format(value) + " MDL";
+}
+
+function optionText(t, type, option) {
+
+    if (type === "int") {
+        return [t[option], t[option + "Desc"]];
+    }
+
+    if (type === "pol") {
+        return [t[POLISH_TEXT[option]], t[POLISH_TEXT[option] + "Desc"]];
+    }
+
+    if (type === "head") {
+        return [t.headlights, t.headlightsDesc];
+    }
+
+    return [t.ozone, t.ozoneDesc];
+
+}
+
+function vehicleClass() {
+    return catalog[make.value]?.[model.value];
+}
+
+function lowestPrice(type) {
+
+    const prices = [];
+
+    [1, 2, 3, 4, 5].forEach(level => {
+        type.options.forEach(option => {
+            prices.push(servicePrice(type.id, option, level));
+        });
+    });
+
+    return Math.min(...prices);
+
+}
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+    })[c]);
+}
+
+function renderServiceTypes() {
+
+    const t = translations[currentLanguage];
+    const level = vehicleClass();
+
+    document.getElementById("cats").innerHTML =
+        SERVICE_TYPES.map(type => {
+
+            const choice = selected[type.id];
+
+            let status;
+
+            if (choice) {
+                status =
+                    (type.options.length > 1
+                        ? escapeHTML(optionText(t, type.id, choice)[0])
+                        : "") +
+                    "<b>" +
+                    (level
+                        ? formatMDL(servicePrice(type.id, choice, level, hasHardPaint()))
+                        : escapeHTML(t.onRequest)) +
+                    "</b>";
+            } else {
+                status =
+                    (type.options.length > 1 ? escapeHTML(t.from) + " " : "") +
+                    formatMDL(lowestPrice(type));
+            }
+
+            return '<button type="button" class="cat' +
+                (choice ? " on" : "") +
+                '" data-type="' + type.id + '" aria-haspopup="dialog">' +
+                '<span class="cat-icon" aria-hidden="true">' + type.icon + '</span>' +
+                '<span class="cat-name">' + escapeHTML(t[TYPE_TEXT[type.id]]) + '</span>' +
+                '<span class="cat-status">' + status + '</span>' +
+                '<span class="cat-check" aria-hidden="true">' +
+                (choice ? "✓" : "+") + '</span></button>';
+
+        }).join("");
+
+}
+
+window.renderServiceTypes = renderServiceTypes;
+
+let openType = null;
+
+function openWindow(typeId) {
+
+    const t = translations[currentLanguage];
+    const type = SERVICE_TYPES.find(x => x.id === typeId);
+    const level = vehicleClass();
+
+    openType = typeId;
+
+    document.getElementById("sheetTitle").textContent =
+        t[TYPE_TEXT[typeId]];
+
+    document.getElementById("sheetOptions").innerHTML =
+        type.options.map(option => {
+
+            const text = optionText(t, typeId, option);
+
+            return '<button type="button" class="service' +
+                (selected[typeId] === option ? " on" : "") +
+                '" data-option="' + option + '">' +
+                '<span class="dot" aria-hidden="true"></span>' +
+                '<span class="grow"><strong>' + escapeHTML(text[0]) + '</strong>' +
+                (text[1] ? '<span class="description">' + escapeHTML(text[1]) + '</span>' : '') +
+                '</span>' +
+                '<span class="amount">' +
+                (level ? formatMDL(servicePrice(typeId, option, level, hasHardPaint())) : "") +
+                '</span></button>';
+
+        }).join("");
+
+    const note = document.getElementById("sheetNote");
+    note.hidden = typeId !== "pol";
+    note.textContent = typeId === "pol" ? paintNote(t) : "";
+
+    document.getElementById("sheetRemove").hidden =
+        !selected[typeId];
+
+    if (sheet.showModal) {
+        sheet.showModal();
+    } else {
+        sheet.setAttribute("open", "");
+    }
+
+}
+
+function paintNote(t) {
+
+    const fill = text => text
+        .replace("{b}", make.value)
+        .replace("{p}", HARD_PAINT_EXTRA);
+
+    if (hasHardPaint()) return fill(t.paintHard[1]);
+    if (catalog[make.value]) return fill(t.paintSoft[1]);
+
+    return t.paintInfo
+        .replace("{list}", HARD_PAINT.join(", "))
+        .replace("{p}", HARD_PAINT_EXTRA);
+
+}
+
+function closeWindow() {
+
+    if (sheet.close) {
+        sheet.close();
+    } else {
+        sheet.removeAttribute("open");
+    }
+
+}
+
+function chooseOption(value) {
+
+    selected[openType] = value;
+
+    calculatePrice();
+    updateBookingState();
+    closeWindow();
+
+}
+
+document.getElementById("cats")
+    .addEventListener("click", event => {
+
+        const button = event.target.closest(".cat");
+
+        if (button) {
+            openWindow(button.dataset.type);
+        }
+
+    });
+
+document.getElementById("sheetOptions")
+    .addEventListener("click", event => {
+
+        const button = event.target.closest(".service");
+
+        if (button) {
+            chooseOption(button.dataset.option);
+        }
+
+    });
+
+document.getElementById("sheetRemove")
+    .addEventListener("click", () => chooseOption(null));
+
+document.getElementById("sheetClose")
+    .addEventListener("click", closeWindow);
+
+sheet.addEventListener("click", event => {
+    if (event.target === sheet) {
+        closeWindow();
+    }
+});
+
+sheet.addEventListener("close", () => {
+
+    const button = document.querySelector(
+        '.cat[data-type="' + openType + '"]'
+    );
+
+    if (button) {
+        button.focus();
+    }
+
+});
+
+
+/* =================================
    ACTUALIZAREA INTERFEȚEI
 ================================= */
 
@@ -1276,14 +1818,21 @@ function updateBookingState() {
 
     const t = translations[currentLanguage];
 
-    const valid = Boolean(
+    const vehicleSelected = Boolean(
         make.value && model.value && year.value
     );
 
+    const hasService =
+        Object.values(selected).some(Boolean);
+
+    const valid = vehicleSelected && hasService;
+
     bookingButton.disabled = !valid;
 
-    if (!valid) {
+    if (!vehicleSelected) {
         infoElement.textContent = t.selectVehicle;
+    } else if (!hasService) {
+        infoElement.textContent = t.pickService;
     }
 
     if (priceElement.textContent === "La cerere") {
@@ -1326,7 +1875,6 @@ function setLanguage(lang) {
 
     panels[0].textContent = t.step1;
     panels[1].textContent = t.step2;
-    panels[2].textContent = t.step3;
 
     document.querySelector('label[for="make"]')
         .textContent = t.make;
@@ -1341,43 +1889,17 @@ function setLanguage(lang) {
     model.options[0].textContent = t.selectModel;
     year.options[0].textContent = t.selectYear;
 
-    const serviceKeys = [
-        "full",
-        "partial",
-        "seats",
-        "refresh"
-    ];
+    if (sheet.open) {
+        closeWindow();
+    }
 
-    serviceKeys.forEach(key => {
+    renderServiceTypes();
 
-        const input = document.querySelector(
-            'input[name="service"][value="' + key + '"]'
-        );
+    document.getElementById("sheetClose")
+        .setAttribute("aria-label", t.close);
 
-        const label = input.closest("label");
-
-        label.querySelector("strong").textContent =
-            t[key];
-
-        label.querySelector(".description")
-            .textContent = t[key + "Desc"];
-
-    });
-
-    const ozoneLabel = ozoneInput.closest("label");
-
-    const ozonePriceElement =
-        document.getElementById("ozonePrice");
-
-    const ozoneAmount = ozonePriceElement
-        ? ozonePriceElement.textContent
-        : "300";
-
-    ozoneLabel.querySelector("strong").textContent =
-        t.ozone + " — " + ozoneAmount + " MDL";
-
-    ozoneLabel.querySelector(".description")
-        .textContent = t.ozoneDesc;
+    document.getElementById("sheetRemove")
+        .textContent = t.remove;
 
     document.querySelector(".result > div:first-child")
         .textContent = t.estimate;
