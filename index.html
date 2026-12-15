@@ -332,6 +332,19 @@ button.service.on {
     white-space: nowrap;
 }
 
+.paint-note {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0,179,214,0.07);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.paint-note[hidden] {
+    display: none;
+}
+
 button.sheet-remove {
     margin-top: 4px;
     background: none;
@@ -456,6 +469,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 aria-label="Închide">×</button>
     </div>
     <div id="sheetOptions"></div>
+    <p class="paint-note" id="sheetNote" hidden></p>
     <button type="button" class="sheet-remove" id="sheetRemove">
         Elimină serviciul
     </button>
@@ -562,6 +576,23 @@ const POLISH_PRICES = {
 };
 
 const HEADLIGHTS_PRICE = 1500;
+
+
+/* =========================================
+   TIPUL DE LAC (VOPSEAUA)
+
+   Lacul dur se polișează mai greu și durează mai mult.
+   Lac moale  = prețul din POLISH_PRICES, neschimbat.
+   Lac dur    = POLISH_PRICES + HARD_PAINT_EXTRA %, rotunjit la 50 MDL.
+   Se aplică doar la polișarea caroseriei.
+========================================= */
+
+const HARD_PAINT = [
+    "Audi", "BMW", "Mercedes-Benz", "Porsche",
+    "Volkswagen", "Škoda", "Volvo"
+];
+
+const HARD_PAINT_EXTRA = 20; // procente
 
 
 /* =========================================
@@ -783,11 +814,22 @@ const SERVICE_TYPES = [
 // Ce e ales în fiecare tip (null = nimic).
 const selected = { int: null, pol: null, head: null, oz: null };
 
-function servicePrice(type, option, vehicleClass) {
+function servicePrice(type, option, vehicleClass, hardPaint = false) {
     if (type === "int") return PRICES[vehicleClass][option];
-    if (type === "pol") return POLISH_PRICES[vehicleClass][option];
+    if (type === "pol") return polishPrice(vehicleClass, option, hardPaint);
     if (type === "head") return HEADLIGHTS_PRICE;
     return OZONE_PRICE;
+}
+
+function polishPrice(vehicleClass, option, hardPaint) {
+    const base = POLISH_PRICES[vehicleClass][option];
+    if (!hardPaint) return base;
+    return Math.round(base * (100 + HARD_PAINT_EXTRA) / 100 / 50) * 50;
+}
+
+// Lac dur după marca aleasă.
+function hasHardPaint() {
+    return HARD_PAINT.includes(make.value);
 }
 
 
@@ -884,7 +926,7 @@ function calculatePrice() {
     SERVICE_TYPES.forEach(type => {
         if (selected[type.id]) {
             total += servicePrice(
-                type.id, selected[type.id], vehicleClass
+                type.id, selected[type.id], vehicleClass, hasHardPaint()
             );
         }
     });
@@ -1151,6 +1193,10 @@ ro: {
     noExtra: "Fără servicii suplimentare",
     onRequest: "La cerere",
 
+    paintHard: ["lac dur", "{b} are lac dur: se polișează mai greu și durează mai mult, de aceea prețul include +{p}%."],
+    paintSoft: ["lac moale", "{b} are lac moale: preț standard."],
+    paintInfo: "La mașinile cu lac dur ({list}) polișarea costă cu {p}% mai mult.",
+
     greeting: "Bună ziua! Doresc să fac o programare la 7X Detailing Studio.",
     vehicleLabel: "Automobil",
     yearLabel: "Anul fabricației",
@@ -1221,6 +1267,10 @@ ru: {
     noExtra: "Без дополнительных услуг",
     onRequest: "По запросу",
 
+    paintHard: ["твёрдый лак", "У {b} твёрдый лак: полируется тяжелее и дольше, поэтому в цену входит +{p}%."],
+    paintSoft: ["мягкий лак", "У {b} мягкий лак: стандартная цена."],
+    paintInfo: "Для машин с твёрдым лаком ({list}) полировка дороже на {p}%.",
+
     greeting: "Здравствуйте! Хочу записаться в 7X Detailing Studio.",
     vehicleLabel: "Автомобиль",
     yearLabel: "Год выпуска",
@@ -1290,6 +1340,10 @@ en: {
     location: "Buiucani, Ștefan Luchian Street",
     noExtra: "No additional services",
     onRequest: "On request",
+
+    paintHard: ["hard clear coat", "{b} has a hard clear coat: it takes longer to polish, so the price includes +{p}%."],
+    paintSoft: ["soft clear coat", "{b} has a soft clear coat: standard price."],
+    paintInfo: "Cars with a hard clear coat ({list}) cost {p}% more to polish.",
 
     greeting: "Hello! I would like to book an appointment at 7X Detailing Studio.",
     vehicleLabel: "Vehicle",
@@ -1503,12 +1557,14 @@ function selectedServices(t) {
         list.push(t[selected.int]);
     }
 
+    const paint = hasHardPaint() ? " (" + t.paintHard[0] + ")" : "";
+
     if (selected.pol === "light") {
-        list.push(t.polishLight);
+        list.push(t.polishLight + paint);
     }
 
     if (selected.pol === "full") {
-        list.push(t.polishFull);
+        list.push(t.polishFull + paint);
     }
 
     if (selected.head) {
@@ -1602,7 +1658,7 @@ function renderServiceTypes() {
                         : "") +
                     "<b>" +
                     (level
-                        ? formatMDL(servicePrice(type.id, choice, level))
+                        ? formatMDL(servicePrice(type.id, choice, level, hasHardPaint()))
                         : escapeHTML(t.onRequest)) +
                     "</b>";
             } else {
@@ -1652,10 +1708,14 @@ function openWindow(typeId) {
                 (text[1] ? '<span class="description">' + escapeHTML(text[1]) + '</span>' : '') +
                 '</span>' +
                 '<span class="amount">' +
-                (level ? formatMDL(servicePrice(typeId, option, level)) : "") +
+                (level ? formatMDL(servicePrice(typeId, option, level, hasHardPaint())) : "") +
                 '</span></button>';
 
         }).join("");
+
+    const note = document.getElementById("sheetNote");
+    note.hidden = typeId !== "pol";
+    note.textContent = typeId === "pol" ? paintNote(t) : "";
 
     document.getElementById("sheetRemove").hidden =
         !selected[typeId];
@@ -1665,6 +1725,21 @@ function openWindow(typeId) {
     } else {
         sheet.setAttribute("open", "");
     }
+
+}
+
+function paintNote(t) {
+
+    const fill = text => text
+        .replace("{b}", make.value)
+        .replace("{p}", HARD_PAINT_EXTRA);
+
+    if (hasHardPaint()) return fill(t.paintHard[1]);
+    if (catalog[make.value]) return fill(t.paintSoft[1]);
+
+    return t.paintInfo
+        .replace("{list}", HARD_PAINT.join(", "))
+        .replace("{p}", HARD_PAINT_EXTRA);
 
 }
 
