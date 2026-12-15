@@ -260,7 +260,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <section class="panel">
 
-<h2>02. Selectează serviciul</h2>
+<h2>02. Curățarea interiorului</h2>
 
 <label class="service">
     <input type="radio" name="service"
@@ -309,13 +309,75 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
 </label>
 
+<label class="service">
+    <input type="radio" name="service"
+           value="none">
+    <div>
+        <strong>Fără curățarea interiorului</strong>
+        <div class="description">
+            Doar polișare sau alte servicii.
+        </div>
+    </div>
+</label>
+
 </section>
 
-<!-- 03. SERVICII SUPLIMENTARE -->
+<!-- 03. POLIȘARE -->
 
 <section class="panel">
 
-<h2>03. Servicii suplimentare</h2>
+<h2>03. Polișare</h2>
+
+<label class="service">
+    <input type="radio" name="polish"
+           value="none" checked>
+    <div>
+        <strong>Fără polișarea caroseriei</strong>
+    </div>
+</label>
+
+<label class="service">
+    <input type="radio" name="polish"
+           value="light">
+    <div>
+        <strong>Polișare ușoară a caroseriei (1 etapă)</strong>
+        <div class="description">
+            Pentru mașini noi sau cu zgârieturi fine:
+            redă luciul vopselei.
+        </div>
+    </div>
+</label>
+
+<label class="service">
+    <input type="radio" name="polish"
+           value="full">
+    <div>
+        <strong>Polișare completă a caroseriei (mai multe etape)</strong>
+        <div class="description">
+            Elimină zgârieturile fine și hologramele,
+            redă luciul și profunzimea culorii.
+        </div>
+    </div>
+</label>
+
+<label class="service">
+    <input type="checkbox" id="headlights">
+    <div>
+        <strong>Polișarea farurilor — <span id="headlightsPrice">1500</span> MDL</strong>
+        <div class="description">
+            Polișarea farurilor și acoperirea lor cu
+            peliculă de protecție sau ceramică.
+        </div>
+    </div>
+</label>
+
+</section>
+
+<!-- 04. SERVICII SUPLIMENTARE -->
+
+<section class="panel">
+
+<h2>04. Servicii suplimentare</h2>
 
 <label class="service">
     <input type="checkbox" id="ozone">
@@ -413,6 +475,24 @@ const PRICES = {
 };
 
 const OZONE_PRICE = 300;
+
+
+/* =========================================
+   POLIȘAREA CAROSERIEI (pe clase, în MDL)
+
+   light = Polișare ușoară (1 etapă)
+   full  = Polișare completă (mai multe etape)
+========================================= */
+
+const POLISH_PRICES = {
+    1: { light: 3000, full: 5050 },
+    2: { light: 3650, full: 5850 },
+    3: { light: 4250, full: 6650 },
+    4: { light: 4850, full: 7350 },
+    5: { light: 5450, full: 8050 }
+};
+
+const HEADLIGHTS_PRICE = 1500;
 
 
 /* =========================================
@@ -697,6 +777,13 @@ function calculatePrice() {
         'input[name="service"]:checked'
     ).value;
 
+    const polish = document.querySelector(
+        'input[name="polish"]:checked'
+    ).value;
+
+    const headlights =
+        document.getElementById("headlights").checked;
+
     if (!brand || !model || !year) {
 
         price.textContent = "— MDL";
@@ -721,10 +808,33 @@ function calculatePrice() {
 
     }
 
-    let total = PRICES[vehicleClass][service];
+    let total = 0;
+
+    if (service !== "none") {
+        total += PRICES[vehicleClass][service];
+    }
+
+    if (polish !== "none") {
+        total += POLISH_PRICES[vehicleClass][polish];
+    }
+
+    if (headlights) {
+        total += HEADLIGHTS_PRICE;
+    }
 
     if (ozone.checked) {
         total += OZONE_PRICE;
+    }
+
+    if (!total) {
+
+        price.textContent = "— MDL";
+
+        vehicleInfo.textContent =
+            "Alege cel puțin un serviciu.";
+
+        return;
+
     }
 
     price.textContent =
@@ -753,7 +863,9 @@ ozone.addEventListener(
     "change", calculatePrice
 );
 
-document.querySelectorAll('input[name="service"]')
+document.querySelectorAll(
+    'input[name="service"], input[name="polish"], #headlights'
+)
     .forEach(input => {
         input.addEventListener("change", calculatePrice);
     });
@@ -779,6 +891,12 @@ function resetCalculator() {
     document.querySelector(
         'input[name="service"][value="full"]'
     ).checked = true;
+
+    document.querySelector(
+        'input[name="polish"][value="none"]'
+    ).checked = true;
+
+    document.getElementById("headlights").checked = false;
 
     calculatePrice();
 
@@ -932,8 +1050,9 @@ ro: {
     subtitle: "Calculator de prețuri pentru servicii detailing",
 
     step1: "01. Selectează automobilul",
-    step2: "02. Selectează serviciul",
-    step3: "03. Servicii suplimentare",
+    step2: "02. Curățarea interiorului",
+    step3: "03. Polișare",
+    step4: "04. Servicii suplimentare",
 
     make: "Marca",
     model: "Modelul",
@@ -954,6 +1073,20 @@ ro: {
 
     refresh: "Refresh interior",
     refreshDesc: "Împrospătarea interiorului automobilului.",
+
+    none: "Fără curățarea interiorului",
+    noneDesc: "Doar polișare sau alte servicii.",
+
+    polishNone: "Fără polișarea caroseriei",
+    polishLight: "Polișare ușoară a caroseriei (1 etapă)",
+    polishLightDesc: "Pentru mașini noi sau cu zgârieturi fine: redă luciul vopselei.",
+
+    polishFull: "Polișare completă a caroseriei (mai multe etape)",
+    polishFullDesc: "Elimină zgârieturile fine și hologramele, redă luciul și profunzimea culorii.",
+
+    headlights: "Polișarea farurilor",
+    headlightsDesc: "Polișarea farurilor și acoperirea lor cu peliculă de protecție sau ceramică.",
+    pickService: "Alege cel puțin un serviciu.",
 
     ozone: "Ozonare",
     ozoneDesc: "Tratament pentru reducerea mirosurilor neplăcute din interior.",
@@ -985,8 +1118,9 @@ ru: {
     subtitle: "Калькулятор стоимости детейлинг-услуг",
 
     step1: "01. Выберите автомобиль",
-    step2: "02. Выберите услугу",
-    step3: "03. Дополнительные услуги",
+    step2: "02. Химчистка салона",
+    step3: "03. Полировка",
+    step4: "04. Дополнительные услуги",
 
     make: "Марка",
     model: "Модель",
@@ -1007,6 +1141,20 @@ ru: {
 
     refresh: "Освежение салона",
     refreshDesc: "Освежение интерьера автомобиля.",
+
+    none: "Без химчистки салона",
+    noneDesc: "Только полировка или другие услуги.",
+
+    polishNone: "Без полировки кузова",
+    polishLight: "Лёгкая полировка кузова (1 этап)",
+    polishLightDesc: "Для новых авто или с мелкими царапинами: возвращает блеск краски.",
+
+    polishFull: "Полная полировка кузова (несколько этапов)",
+    polishFullDesc: "Убирает мелкие царапины и голограммы, возвращает блеск и глубину цвета.",
+
+    headlights: "Полировка фар",
+    headlightsDesc: "Полировка фар и покрытие защитной плёнкой или керамикой.",
+    pickService: "Выберите хотя бы одну услугу.",
 
     ozone: "Озонирование",
     ozoneDesc: "Обработка салона для уменьшения неприятных запахов.",
@@ -1038,8 +1186,9 @@ en: {
     subtitle: "Detailing services price calculator",
 
     step1: "01. Select your vehicle",
-    step2: "02. Select a service",
-    step3: "03. Additional services",
+    step2: "02. Interior cleaning",
+    step3: "03. Polishing",
+    step4: "04. Additional services",
 
     make: "Make",
     model: "Model",
@@ -1060,6 +1209,20 @@ en: {
 
     refresh: "Interior refresh",
     refreshDesc: "Refreshing the interior of your vehicle.",
+
+    none: "No interior cleaning",
+    noneDesc: "Polishing or other services only.",
+
+    polishNone: "No body polishing",
+    polishLight: "Light body polish (1 stage)",
+    polishLightDesc: "For new cars or light swirl marks: brings back the gloss of the paint.",
+
+    polishFull: "Full body polish (several stages)",
+    polishFullDesc: "Removes fine scratches and holograms, restores gloss and depth of colour.",
+
+    headlights: "Headlight polishing",
+    headlightsDesc: "Headlight polishing and protection with film or ceramic coating.",
+    pickService: "Choose at least one service.",
 
     ozone: "Ozone treatment",
     ozoneDesc: "Interior treatment to reduce unpleasant odors.",
@@ -1107,6 +1270,10 @@ const make = document.getElementById("make");
 const model = document.getElementById("model");
 const year = document.getElementById("year");
 const ozoneInput = document.getElementById("ozone");
+const headlightsInput = document.getElementById("headlights");
+const headlightsAmount =
+    document.getElementById("headlightsPrice")?.textContent
+    || "1500";
 const priceElement = document.getElementById("price");
 const infoElement = document.getElementById("vehicleInfo");
 
@@ -1227,9 +1394,12 @@ function requestBooking() {
         return;
     }
 
-    const service = document.querySelector(
-        'input[name="service"]:checked'
-    ).value;
+    const services = selectedServices(t);
+
+    if (!services.length) {
+        alert(t.pickService);
+        return;
+    }
 
     const additional = ozoneInput.checked
         ? t.ozone
@@ -1245,7 +1415,7 @@ function requestBooking() {
             + year.value,
 
         "🧽 " + t.serviceLabel + ": "
-            + t[service],
+            + services.join(", "),
 
         "➕ " + t.extraLabel + ": "
             + additional,
@@ -1269,6 +1439,43 @@ function requestBooking() {
 
 
 /* =================================
+   SERVICIILE ALESE
+================================= */
+
+function selectedServices(t) {
+
+    const list = [];
+
+    const service = document.querySelector(
+        'input[name="service"]:checked'
+    ).value;
+
+    const polish = document.querySelector(
+        'input[name="polish"]:checked'
+    ).value;
+
+    if (service !== "none") {
+        list.push(t[service]);
+    }
+
+    if (polish === "light") {
+        list.push(t.polishLight);
+    }
+
+    if (polish === "full") {
+        list.push(t.polishFull);
+    }
+
+    if (headlightsInput.checked) {
+        list.push(t.headlights);
+    }
+
+    return list;
+
+}
+
+
+/* =================================
    ACTUALIZAREA INTERFEȚEI
 ================================= */
 
@@ -1276,14 +1483,21 @@ function updateBookingState() {
 
     const t = translations[currentLanguage];
 
-    const valid = Boolean(
+    const vehicleSelected = Boolean(
         make.value && model.value && year.value
     );
 
+    const hasService =
+        selectedServices(t).length > 0 || ozoneInput.checked;
+
+    const valid = vehicleSelected && hasService;
+
     bookingButton.disabled = !valid;
 
-    if (!valid) {
+    if (!vehicleSelected) {
         infoElement.textContent = t.selectVehicle;
+    } else if (!hasService) {
+        infoElement.textContent = t.pickService;
     }
 
     if (priceElement.textContent === "La cerere") {
@@ -1327,6 +1541,7 @@ function setLanguage(lang) {
     panels[0].textContent = t.step1;
     panels[1].textContent = t.step2;
     panels[2].textContent = t.step3;
+    panels[3].textContent = t.step4;
 
     document.querySelector('label[for="make"]')
         .textContent = t.make;
@@ -1345,7 +1560,8 @@ function setLanguage(lang) {
         "full",
         "partial",
         "seats",
-        "refresh"
+        "refresh",
+        "none"
     ];
 
     serviceKeys.forEach(key => {
@@ -1363,6 +1579,40 @@ function setLanguage(lang) {
             .textContent = t[key + "Desc"];
 
     });
+
+    const polishKeys = {
+        none: "polishNone",
+        light: "polishLight",
+        full: "polishFull"
+    };
+
+    Object.keys(polishKeys).forEach(value => {
+
+        const label = document.querySelector(
+            'input[name="polish"][value="' + value + '"]'
+        ).closest("label");
+
+        const key = polishKeys[value];
+
+        label.querySelector("strong").textContent = t[key];
+
+        const description =
+            label.querySelector(".description");
+
+        if (description) {
+            description.textContent = t[key + "Desc"];
+        }
+
+    });
+
+    const headlightsLabel =
+        headlightsInput.closest("label");
+
+    headlightsLabel.querySelector("strong").textContent =
+        t.headlights + " — " + headlightsAmount + " MDL";
+
+    headlightsLabel.querySelector(".description")
+        .textContent = t.headlightsDesc;
 
     const ozoneLabel = ozoneInput.closest("label");
 
