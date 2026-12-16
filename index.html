@@ -508,53 +508,23 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
 
 /* =========================================
-   CONFIGURAREA PREȚURILOR
+   CURĂȚARE CHIMICĂ (în MDL)
 
-   full    = Curățare cu dezmembrare
-   partial = Curățare parțială
-   seats   = Curățare scaune
-   refresh = Refresh interior
-
-   Toate prețurile sunt exprimate în MDL.
+   local   = Curățare chimică locală a elementului, preț fix
+   refresh = Reîmprospătarea interiorului, preț fix
+   full    = Curățare chimică cu dezmembrare, pe clase (PRICES)
 ========================================= */
 
+const LOCAL_CLEAN_PRICE = 400;
+
+const REFRESH_PRICE = 1100;
+
 const PRICES = {
-
-    1: {
-        full: 1350,
-        partial: 500,
-        seats: 610,
-        refresh: 1000
-    },
-
-    2: {
-        full: 1588,
-        partial: 650,
-        seats: 715,
-        refresh: 1180
-    },
-
-    3: {
-        full: 1826,
-        partial: 750,
-        seats: 820,
-        refresh: 1350
-    },
-
-    4: {
-        full: 1906,
-        partial: 850,
-        seats: 860,
-        refresh: 1410
-    },
-
-    5: {
-        full: 2065,
-        partial: 1000,
-        seats: 930,
-        refresh: 1530
-    }
-
+    1: { full: 1350 },
+    2: { full: 1588 },
+    3: { full: 1826 },
+    4: { full: 1906 },
+    5: { full: 2065 }
 };
 
 const OZONE_PRICE = 300;
@@ -805,7 +775,7 @@ const vehicleInfo = document.getElementById("vehicleInfo");
 ========================================= */
 
 const SERVICE_TYPES = [
-    { id: "int", icon: "🧽", options: ["refresh", "partial", "full", "seats"] },
+    { id: "int", icon: "🧽", options: ["local", "refresh", "full"] },
     { id: "pol", icon: "✨", options: ["light", "full"] },
     { id: "head", icon: "💡", options: ["on"] },
     { id: "oz", icon: "🌀", options: ["on"] }
@@ -815,10 +785,16 @@ const SERVICE_TYPES = [
 const selected = { int: null, pol: null, head: null, oz: null };
 
 function servicePrice(type, option, vehicleClass, hardPaint = false) {
-    if (type === "int") return PRICES[vehicleClass][option];
+    if (type === "int") return interiorPrice(vehicleClass, option);
     if (type === "pol") return polishPrice(vehicleClass, option, hardPaint);
     if (type === "head") return HEADLIGHTS_PRICE;
     return OZONE_PRICE;
+}
+
+function interiorPrice(vehicleClass, option) {
+    if (option === "local") return LOCAL_CLEAN_PRICE;
+    if (option === "refresh") return REFRESH_PRICE;
+    return PRICES[vehicleClass][option];
 }
 
 function polishPrice(vehicleClass, option, hardPaint) {
@@ -1157,11 +1133,8 @@ ro: {
     full: "Curățare chimică cu dezmembrare",
     fullDesc: "Curățarea detaliată a interiorului, inclusiv scaune, podea, tavan, elemente din plastic și portbagaj.",
 
-    partial: "Curățare chimică",
-    partialDesc: "Curățarea selectivă a elementelor interiorului.",
-
-    seats: "Curățare scaune",
-    seatsDesc: "Curățarea scaunelor din piele sau textil.",
+    local: "Curățare chimică locală a elementului",
+    localDesc: "Doar elementul de care ai nevoie, de exemplu un scaun sau plafonul.",
 
     refresh: "Reîmprospătarea interiorului",
     refreshDesc: "Împrospătarea interiorului automobilului.",
@@ -1231,11 +1204,8 @@ ru: {
     full: "Химчистка салона с разбором",
     fullDesc: "Детальная чистка салона, включая сиденья, пол, потолок, пластиковые элементы и багажник.",
 
-    partial: "Химчистка",
-    partialDesc: "Выборочная чистка элементов салона.",
-
-    seats: "Химчистка сидений",
-    seatsDesc: "Чистка кожаных или тканевых сидений.",
+    local: "Локальная химчистка элемента",
+    localDesc: "Только нужный элемент, например сиденье или потолок.",
 
     refresh: "Освежение салона",
     refreshDesc: "Освежение интерьера автомобиля.",
@@ -1305,11 +1275,8 @@ en: {
     full: "Full interior deep cleaning with disassembly",
     fullDesc: "Detailed cleaning of seats, flooring, headliner, plastic surfaces and luggage compartment.",
 
-    partial: "Deep cleaning",
-    partialDesc: "Selective deep cleaning of interior surfaces.",
-
-    seats: "Seat cleaning",
-    seatsDesc: "Cleaning of leather or fabric seats.",
+    local: "Spot cleaning of one item",
+    localDesc: "Only the item you need, for example a seat or the headliner.",
 
     refresh: "Interior refresh",
     refreshDesc: "Refreshing the interior of your vehicle.",
@@ -1387,8 +1354,8 @@ languageBar.className = "language-switcher";
 
 languageBar.innerHTML = `
     <button type="button" data-lang="ro">🇷🇴 RO</button>
-    <button type="button" data-lang="ru">🇷🇺 RU</button>
     <button type="button" data-lang="en">🇬🇧 EN</button>
+    <button type="button" data-lang="ru">🇷🇺 RU</button>
 `;
 
 document.querySelector("header").after(languageBar);
