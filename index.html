@@ -554,6 +554,34 @@ const HARD_PAINT_EXTRA = 20; // procente
 
 
 /* =========================================
+   SUPLIMENT LA CURĂȚAREA CHIMICĂ CU DEZMEMBRARE (în MDL)
+
+   Mărci de lux și super-lux: + LUX_CLEAN_EXTRA
+   Modele premium de la mărci obișnuite: + PREMIUM_CLEAN_EXTRA
+   Curățarea locală și reîmprospătarea rămân la preț fix.
+========================================= */
+
+const LUX_BRANDS = [
+    "Porsche", "Maserati",
+    "Rolls-Royce", "Bentley", "Ferrari", "Lamborghini", "Aston Martin", "McLaren", "Bugatti"
+];
+
+const LUX_CLEAN_EXTRA = 800;
+
+const PREMIUM_MODELS = {
+    "Volkswagen": ["Phaeton"],
+    "Kia": ["Quoris"],
+    "Hyundai": ["Equus", "Genesis"],
+    "Jeep": ["Grand Cherokee"],
+    "Toyota": ["Crown"],
+    "Honda": ["Legend"],
+    "Citroën": ["DS-5"]
+};
+
+const PREMIUM_CLEAN_EXTRA = 500;
+
+
+/* =========================================
    CLASIFICAREA AUTOMOBILELOR
 
    Clasificare tarifară Detail Garage,
@@ -681,6 +709,7 @@ const VEHICLE_CLASSES = {
     "Kia": "Quoris",
     "Land Rover": "Range Rover,Range Rover Long",
     "Lexus": "LS",
+    "McLaren": "570S,600LT,GT,Artura,720S,750S",
     "Mercedes-Benz": "S-Class,S Coupe,Maybach,AMG GT 4 Door,GLS",
     "Porsche": "Panamera,Taycan,GT2 RS,GT3,GT3 RS,Carrera GT",
     "Tesla": "Model X",
@@ -694,6 +723,7 @@ const VEHICLE_CLASSES = {
 
 5: {
     "Bentley": "Bentayga,Flying Spur,Mulsanne",
+    "Bugatti": "Veyron,Chiron",
     "Cadillac": "Escalade ESV",
     "Chevrolet": "Suburban",
     "Citroën": "Jumpy",
@@ -703,6 +733,7 @@ const VEHICLE_CLASSES = {
     "Infiniti": "QX80,QX56",
     "Lamborghini": "Aventador SVJ,Huracan STO,Urus",
     "Lexus": "IC,LX",
+    "McLaren": "P1,Senna",
     "Mercedes-Benz": "G-Class,V-Class",
     "Nissan": "Patrol",
     "Porsche": "918",
@@ -772,17 +803,17 @@ const SERVICE_TYPES = [
 // Ce e ales în fiecare tip (null = nimic).
 const selected = { int: null, pol: null, head: null, oz: null };
 
-function servicePrice(type, option, vehicleClass, hardPaint = false) {
-    if (type === "int") return interiorPrice(vehicleClass, option);
+function servicePrice(type, option, vehicleClass, hardPaint = false, cleanExtra = 0) {
+    if (type === "int") return interiorPrice(vehicleClass, option, cleanExtra);
     if (type === "pol") return polishPrice(vehicleClass, option, hardPaint);
     if (type === "head") return HEADLIGHT_PRICES[option];
     return OZONE_PRICE;
 }
 
-function interiorPrice(vehicleClass, option) {
+function interiorPrice(vehicleClass, option, cleanExtra = 0) {
     if (option === "local") return LOCAL_CLEAN_PRICE;
     if (option === "refresh") return REFRESH_PRICE;
-    return PRICES[vehicleClass][option];
+    return PRICES[vehicleClass][option] + cleanExtra;
 }
 
 function polishPrice(vehicleClass, option, hardPaint) {
@@ -794,6 +825,14 @@ function polishPrice(vehicleClass, option, hardPaint) {
 // Lac dur după marca aleasă.
 function hasHardPaint() {
     return HARD_PAINT.includes(make.value);
+}
+
+// Suplimentul la curățarea cu dezmembrare după marca și modelul alese.
+function carCleanExtra() {
+    const brand = makeSelect.value;
+    if (LUX_BRANDS.includes(brand)) return LUX_CLEAN_EXTRA;
+    if ((PREMIUM_MODELS[brand] || []).includes(modelSelect.value)) return PREMIUM_CLEAN_EXTRA;
+    return 0;
 }
 
 
@@ -890,7 +929,7 @@ function calculatePrice() {
     SERVICE_TYPES.forEach(type => {
         if (selected[type.id]) {
             total += servicePrice(
-                type.id, selected[type.id], vehicleClass, hasHardPaint()
+                type.id, selected[type.id], vehicleClass, hasHardPaint(), carCleanExtra()
             );
         }
     });
@@ -1163,7 +1202,7 @@ ro: {
     serviceLabel: "Serviciu",
     extraLabel: "Servicii suplimentare",
     priceLabel: "Cost estimativ",
-    question: "Ce dăți aveți disponibile pentru programare?"
+    question: "Ce date aveți disponibile pentru programare?"
 },
 
 ru: {
@@ -1573,13 +1612,17 @@ function vehicleClass() {
     return catalog[make.value]?.[model.value];
 }
 
-function lowestPrice(type) {
+// Cel mai mic preț al tipului de serviciu: pentru mașina aleasă
+// (clasa, lacul dur, suplimentul la curățare), altfel pentru toate clasele.
+function lowestPrice(type, level) {
 
     const prices = [];
 
-    [1, 2, 3, 4, 5].forEach(level => {
+    (level ? [level] : [1, 2, 3, 4, 5]).forEach(l => {
         type.options.forEach(option => {
-            prices.push(servicePrice(type.id, option, level));
+            prices.push(level
+                ? servicePrice(type.id, option, l, hasHardPaint(), carCleanExtra())
+                : servicePrice(type.id, option, l));
         });
     });
 
@@ -1613,13 +1656,13 @@ function renderServiceTypes() {
                         : "") +
                     "<b>" +
                     (level
-                        ? formatMDL(servicePrice(type.id, choice, level, hasHardPaint()))
+                        ? formatMDL(servicePrice(type.id, choice, level, hasHardPaint(), carCleanExtra()))
                         : escapeHTML(t.onRequest)) +
                     "</b>";
             } else {
                 status =
                     (type.options.length > 1 ? escapeHTML(t.from) + " " : "") +
-                    formatMDL(lowestPrice(type));
+                    formatMDL(lowestPrice(type, level));
             }
 
             return '<button type="button" class="cat' +
@@ -1663,7 +1706,7 @@ function openWindow(typeId) {
                 (text[1] ? '<span class="description">' + escapeHTML(text[1]) + '</span>' : '') +
                 '</span>' +
                 '<span class="amount">' +
-                (level ? formatMDL(servicePrice(typeId, option, level, hasHardPaint())) : "") +
+                (level ? formatMDL(servicePrice(typeId, option, level, hasHardPaint(), carCleanExtra())) : "") +
                 '</span></button>';
 
         }).join("");
