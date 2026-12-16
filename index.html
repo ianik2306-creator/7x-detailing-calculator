@@ -332,19 +332,6 @@ button.service.on {
     white-space: nowrap;
 }
 
-.paint-note {
-    margin: 0 0 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: rgba(0,179,214,0.07);
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.paint-note[hidden] {
-    display: none;
-}
-
 button.sheet-remove {
     margin-top: 4px;
     background: none;
@@ -469,7 +456,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 aria-label="Închide">×</button>
     </div>
     <div id="sheetOptions"></div>
-    <p class="paint-note" id="sheetNote" hidden></p>
     <button type="button" class="sheet-remove" id="sheetRemove">
         Elimină serviciul
     </button>
@@ -508,53 +494,23 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
 
 /* =========================================
-   CONFIGURAREA PREȚURILOR
+   CURĂȚARE CHIMICĂ (în MDL)
 
-   full    = Curățare cu dezmembrare
-   partial = Curățare parțială
-   seats   = Curățare scaune
-   refresh = Refresh interior
-
-   Toate prețurile sunt exprimate în MDL.
+   local   = Curățare chimică locală a elementului, preț fix
+   refresh = Reîmprospătarea interiorului, preț fix
+   full    = Curățare chimică cu dezmembrare, pe clase (PRICES)
 ========================================= */
 
+const LOCAL_CLEAN_PRICE = 400;
+
+const REFRESH_PRICE = 1100;
+
 const PRICES = {
-
-    1: {
-        full: 1350,
-        partial: 500,
-        seats: 610,
-        refresh: 1000
-    },
-
-    2: {
-        full: 1588,
-        partial: 650,
-        seats: 715,
-        refresh: 1180
-    },
-
-    3: {
-        full: 1826,
-        partial: 750,
-        seats: 820,
-        refresh: 1350
-    },
-
-    4: {
-        full: 1906,
-        partial: 850,
-        seats: 860,
-        refresh: 1410
-    },
-
-    5: {
-        full: 2065,
-        partial: 1000,
-        seats: 930,
-        refresh: 1530
-    }
-
+    1: { full: 1350 },
+    2: { full: 1588 },
+    3: { full: 1826 },
+    4: { full: 1906 },
+    5: { full: 2065 }
 };
 
 const OZONE_PRICE = 300;
@@ -575,7 +531,17 @@ const POLISH_PRICES = {
     5: { light: 5450, full: 8050 }
 };
 
-const HEADLIGHTS_PRICE = 1500;
+/* =========================================
+   POLIȘAREA FARURILOR (preț fix, în MDL)
+
+   ceramic = polișare + acoperire cu ceramică
+   film    = polișare + acoperire cu peliculă
+========================================= */
+
+const HEADLIGHT_PRICES = {
+    ceramic: 1200,
+    film: 1800
+};
 
 
 /* =========================================
@@ -805,9 +771,9 @@ const vehicleInfo = document.getElementById("vehicleInfo");
 ========================================= */
 
 const SERVICE_TYPES = [
-    { id: "int", icon: "🧽", options: ["refresh", "partial", "full", "seats"] },
+    { id: "int", icon: "🧽", options: ["local", "refresh", "full"] },
     { id: "pol", icon: "✨", options: ["light", "full"] },
-    { id: "head", icon: "💡", options: ["on"] },
+    { id: "head", icon: "💡", options: ["ceramic", "film"] },
     { id: "oz", icon: "🌀", options: ["on"] }
 ];
 
@@ -815,10 +781,16 @@ const SERVICE_TYPES = [
 const selected = { int: null, pol: null, head: null, oz: null };
 
 function servicePrice(type, option, vehicleClass, hardPaint = false) {
-    if (type === "int") return PRICES[vehicleClass][option];
+    if (type === "int") return interiorPrice(vehicleClass, option);
     if (type === "pol") return polishPrice(vehicleClass, option, hardPaint);
-    if (type === "head") return HEADLIGHTS_PRICE;
+    if (type === "head") return HEADLIGHT_PRICES[option];
     return OZONE_PRICE;
+}
+
+function interiorPrice(vehicleClass, option) {
+    if (option === "local") return LOCAL_CLEAN_PRICE;
+    if (option === "refresh") return REFRESH_PRICE;
+    return PRICES[vehicleClass][option];
 }
 
 function polishPrice(vehicleClass, option, hardPaint) {
@@ -1157,11 +1129,8 @@ ro: {
     full: "Curățare chimică cu dezmembrare",
     fullDesc: "Curățarea detaliată a interiorului, inclusiv scaune, podea, tavan, elemente din plastic și portbagaj.",
 
-    partial: "Curățare chimică",
-    partialDesc: "Curățarea selectivă a elementelor interiorului.",
-
-    seats: "Curățare scaune",
-    seatsDesc: "Curățarea scaunelor din piele sau textil.",
+    local: "Curățare chimică locală a elementului",
+    localDesc: "Doar elementul de care ai nevoie, de exemplu un scaun sau plafonul.",
 
     refresh: "Reîmprospătarea interiorului",
     refreshDesc: "Împrospătarea interiorului automobilului.",
@@ -1170,10 +1139,12 @@ ro: {
     polishLightDesc: "Pentru mașini noi sau cu zgârieturi fine: redă luciul vopselei.",
 
     polishFull: "Polișare completă a caroseriei (mai multe etape)",
-    polishFullDesc: "Elimină zgârieturile fine și hologramele, redă luciul și profunzimea culorii.",
+    polishFullDesc: "Eliminarea totală a zgârieturilor, redarea luciului și a profunzimii culorii. Se recomandă acoperirea cu ceramică sau peliculă la final.",
 
     headlights: "Polișarea farurilor",
     headlightsDesc: "Polișarea farurilor și acoperirea lor cu peliculă de protecție sau ceramică.",
+    headCeramic: "Polișarea farurilor și acoperirea cu ceramică",
+    headFilm: "Polișarea farurilor și acoperirea cu peliculă",
     pickService: "Alege cel puțin un serviciu.",
 
     ozone: "Ozonare",
@@ -1193,9 +1164,6 @@ ro: {
     noExtra: "Fără servicii suplimentare",
     onRequest: "La cerere",
 
-    paintHard: ["lac dur", "{b} are lac dur: se polișează mai greu și durează mai mult, de aceea prețul include +{p}%."],
-    paintSoft: ["lac moale", "{b} are lac moale: preț standard."],
-    paintInfo: "La mașinile cu lac dur ({list}) polișarea costă cu {p}% mai mult.",
 
     greeting: "Bună ziua! Doresc să fac o programare la 7X Detailing Studio.",
     vehicleLabel: "Automobil",
@@ -1231,11 +1199,8 @@ ru: {
     full: "Химчистка салона с разбором",
     fullDesc: "Детальная чистка салона, включая сиденья, пол, потолок, пластиковые элементы и багажник.",
 
-    partial: "Химчистка",
-    partialDesc: "Выборочная чистка элементов салона.",
-
-    seats: "Химчистка сидений",
-    seatsDesc: "Чистка кожаных или тканевых сидений.",
+    local: "Локальная химчистка элемента",
+    localDesc: "Только нужный элемент, например сиденье или потолок.",
 
     refresh: "Освежение салона",
     refreshDesc: "Освежение интерьера автомобиля.",
@@ -1244,10 +1209,12 @@ ru: {
     polishLightDesc: "Для новых авто или с мелкими царапинами: возвращает блеск краски.",
 
     polishFull: "Полная полировка кузова (несколько этапов)",
-    polishFullDesc: "Убирает мелкие царапины и голограммы, возвращает блеск и глубину цвета.",
+    polishFullDesc: "Полное удаление царапин, возвращение блеска и глубины цвета. В конце рекомендуется покрытие керамикой или плёнкой.",
 
     headlights: "Полировка фар",
     headlightsDesc: "Полировка фар и покрытие защитной плёнкой или керамикой.",
+    headCeramic: "Полировка фар и покрытие керамикой",
+    headFilm: "Полировка фар и оклейка плёнкой",
     pickService: "Выберите хотя бы одну услугу.",
 
     ozone: "Озонирование",
@@ -1267,9 +1234,6 @@ ru: {
     noExtra: "Без дополнительных услуг",
     onRequest: "По запросу",
 
-    paintHard: ["твёрдый лак", "У {b} твёрдый лак: полируется тяжелее и дольше, поэтому в цену входит +{p}%."],
-    paintSoft: ["мягкий лак", "У {b} мягкий лак: стандартная цена."],
-    paintInfo: "Для машин с твёрдым лаком ({list}) полировка дороже на {p}%.",
 
     greeting: "Здравствуйте! Хочу записаться в 7X Detailing Studio.",
     vehicleLabel: "Автомобиль",
@@ -1305,11 +1269,8 @@ en: {
     full: "Full interior deep cleaning with disassembly",
     fullDesc: "Detailed cleaning of seats, flooring, headliner, plastic surfaces and luggage compartment.",
 
-    partial: "Deep cleaning",
-    partialDesc: "Selective deep cleaning of interior surfaces.",
-
-    seats: "Seat cleaning",
-    seatsDesc: "Cleaning of leather or fabric seats.",
+    local: "Spot cleaning of one item",
+    localDesc: "Only the item you need, for example a seat or the headliner.",
 
     refresh: "Interior refresh",
     refreshDesc: "Refreshing the interior of your vehicle.",
@@ -1318,10 +1279,12 @@ en: {
     polishLightDesc: "For new cars or light swirl marks: brings back the gloss of the paint.",
 
     polishFull: "Full body polish (several stages)",
-    polishFullDesc: "Removes fine scratches and holograms, restores gloss and depth of colour.",
+    polishFullDesc: "Complete removal of scratches, restoring gloss and depth of colour. A ceramic coating or film is recommended at the end.",
 
     headlights: "Headlight polishing",
     headlightsDesc: "Headlight polishing and protection with film or ceramic coating.",
+    headCeramic: "Headlight polishing and ceramic coating",
+    headFilm: "Headlight polishing and protective film",
     pickService: "Choose at least one service.",
 
     ozone: "Ozone treatment",
@@ -1341,9 +1304,6 @@ en: {
     noExtra: "No additional services",
     onRequest: "On request",
 
-    paintHard: ["hard clear coat", "{b} has a hard clear coat: it takes longer to polish, so the price includes +{p}%."],
-    paintSoft: ["soft clear coat", "{b} has a soft clear coat: standard price."],
-    paintInfo: "Cars with a hard clear coat ({list}) cost {p}% more to polish.",
 
     greeting: "Hello! I would like to book an appointment at 7X Detailing Studio.",
     vehicleLabel: "Vehicle",
@@ -1387,8 +1347,8 @@ languageBar.className = "language-switcher";
 
 languageBar.innerHTML = `
     <button type="button" data-lang="ro">🇷🇴 RO</button>
-    <button type="button" data-lang="ru">🇷🇺 RU</button>
     <button type="button" data-lang="en">🇬🇧 EN</button>
+    <button type="button" data-lang="ru">🇷🇺 RU</button>
 `;
 
 document.querySelector("header").after(languageBar);
@@ -1557,18 +1517,16 @@ function selectedServices(t) {
         list.push(t[selected.int]);
     }
 
-    const paint = hasHardPaint() ? " (" + t.paintHard[0] + ")" : "";
-
     if (selected.pol === "light") {
-        list.push(t.polishLight + paint);
+        list.push(t.polishLight);
     }
 
     if (selected.pol === "full") {
-        list.push(t.polishFull + paint);
+        list.push(t.polishFull);
     }
 
     if (selected.head) {
-        list.push(t.headlights);
+        list.push(t[HEAD_TEXT[selected.head]]);
     }
 
     return list;
@@ -1585,6 +1543,11 @@ const TYPE_TEXT = {
     pol: "typePol",
     head: "typeHead",
     oz: "typeOz"
+};
+
+const HEAD_TEXT = {
+    ceramic: "headCeramic",
+    film: "headFilm"
 };
 
 const POLISH_TEXT = {
@@ -1607,7 +1570,7 @@ function optionText(t, type, option) {
     }
 
     if (type === "head") {
-        return [t.headlights, t.headlightsDesc];
+        return [t[HEAD_TEXT[option]], ""];
     }
 
     return [t.ozone, t.ozoneDesc];
@@ -1713,10 +1676,6 @@ function openWindow(typeId) {
 
         }).join("");
 
-    const note = document.getElementById("sheetNote");
-    note.hidden = typeId !== "pol";
-    note.textContent = typeId === "pol" ? paintNote(t) : "";
-
     document.getElementById("sheetRemove").hidden =
         !selected[typeId];
 
@@ -1725,21 +1684,6 @@ function openWindow(typeId) {
     } else {
         sheet.setAttribute("open", "");
     }
-
-}
-
-function paintNote(t) {
-
-    const fill = text => text
-        .replace("{b}", make.value)
-        .replace("{p}", HARD_PAINT_EXTRA);
-
-    if (hasHardPaint()) return fill(t.paintHard[1]);
-    if (catalog[make.value]) return fill(t.paintSoft[1]);
-
-    return t.paintInfo
-        .replace("{list}", HARD_PAINT.join(", "))
-        .replace("{p}", HARD_PAINT_EXTRA);
 
 }
 
