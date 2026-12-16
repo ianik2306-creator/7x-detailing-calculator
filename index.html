@@ -1612,13 +1612,17 @@ function vehicleClass() {
     return catalog[make.value]?.[model.value];
 }
 
-function lowestPrice(type) {
+// Cel mai mic preț al tipului de serviciu: pentru mașina aleasă
+// (clasa, lacul dur, suplimentul la curățare), altfel pentru toate clasele.
+function lowestPrice(type, level) {
 
     const prices = [];
 
-    [1, 2, 3, 4, 5].forEach(level => {
+    (level ? [level] : [1, 2, 3, 4, 5]).forEach(l => {
         type.options.forEach(option => {
-            prices.push(servicePrice(type.id, option, level));
+            prices.push(level
+                ? servicePrice(type.id, option, l, hasHardPaint(), carCleanExtra())
+                : servicePrice(type.id, option, l));
         });
     });
 
@@ -1658,7 +1662,7 @@ function renderServiceTypes() {
             } else {
                 status =
                     (type.options.length > 1 ? escapeHTML(t.from) + " " : "") +
-                    formatMDL(lowestPrice(type));
+                    formatMDL(lowestPrice(type, level));
             }
 
             return '<button type="button" class="cat' +
