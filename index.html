@@ -1069,6 +1069,10 @@ button[onclick="resetCalculator()"] {
     gap: 10px;
 }
 
+#websiteButton {
+    grid-column: 1 / -1;
+}
+
 .contact-actions a,
 .contact-actions button {
     display: block;
@@ -1109,8 +1113,7 @@ const STUDIO = {
     telegram: "Lilian7xDetailing",
     phone: "+37368488156",
     address: "Buiucani, str. Ștefan Luchian",
-    website:
-        "https://ianik2306-creator.github.io/7x-detailing-calculator/"
+    website: "https://7xdetailing.md"
 };
 
 
@@ -1441,10 +1444,33 @@ contactPanel.innerHTML = `
                 id="telegramContact">
         </button>
 
+        <button type="button"
+                id="websiteButton">
+        </button>
+
     </div>
 `;
 
 document.querySelector("footer").before(contactPanel);
+
+document.getElementById("websiteButton").textContent =
+    "🌐 7xdetailing.md";
+
+document.getElementById("websiteButton")
+    .addEventListener("click", function () {
+
+        if (tg && tg.initData &&
+            typeof tg.openLink === "function") {
+
+            tg.openLink(STUDIO.website);
+
+        } else {
+
+            window.location.href = STUDIO.website;
+
+        }
+
+    });
 
 document.getElementById("telegramContact")
     .addEventListener("click", function () {
