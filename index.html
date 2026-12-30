@@ -1013,6 +1013,8 @@ calculatePrice();
     margin-bottom: 25px;
 }
 
+/* steaguri desenate: Windows nu are steaguri emoji */
+.flag{width:18px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .language-switcher button {
     width: auto;
     margin: 0;
@@ -1384,9 +1386,9 @@ const languageBar = document.createElement("div");
 languageBar.className = "language-switcher";
 
 languageBar.innerHTML = `
-    <button type="button" data-lang="ro">🇷🇴 RO</button>
-    <button type="button" data-lang="en">🇬🇧 EN</button>
-    <button type="button" data-lang="ru">🇷🇺 RU</button>
+    <button type="button" data-lang="ro"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#002B7F" d="M0 0h20v40H0z"/><path fill="#FCD116" d="M20 0h20v40H20z"/><path fill="#CE1126" d="M40 0h20v40H40z"/></svg> RO</button>
+    <button type="button" data-lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg> EN</button>
+    <button type="button" data-lang="ru"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v14H0z"/><path fill="#0039A6" d="M0 13.3h60v14H0z"/><path fill="#D52B1E" d="M0 26.7h60V40H0z"/></svg> RU</button>
 `;
 
 document.querySelector("header").after(languageBar);
